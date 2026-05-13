@@ -13,12 +13,10 @@
   *{box-sizing:border-box;margin:0;padding:0;}
   body{font-family:'Exo 2',sans-serif;background:var(--dark);color:var(--white);min-height:100vh;overflow-x:hidden;}
 
-  /* CONFETTI */
   .confetti-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none;}
   .confetti-piece{position:absolute;width:10px;height:10px;top:-10px;animation:confetti-fall 3s linear forwards;}
   @keyframes confetti-fall{0%{transform:translateY(0) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
 
-  /* SPLASH */
   #splash{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at center,#cc0000 0%,#660000 60%,#1a0000 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow-y:auto;}
   .splash-logo{font-size:clamp(60px,12vw,110px);filter:drop-shadow(0 0 30px rgba(255,215,0,0.8));animation:logoFloat 2s ease-in-out infinite alternate;margin-bottom:8px;}
   @keyframes logoFloat{0%{transform:translateY(0) scale(1);}100%{transform:translateY(-12px) scale(1.05);}}
@@ -36,10 +34,7 @@
   .btn-start{background:linear-gradient(135deg,var(--gold),#ffa500);color:var(--dark);font-size:clamp(15px,3vw,19px);font-weight:900;padding:15px 44px;border:none;border-radius:50px;cursor:pointer;text-transform:uppercase;letter-spacing:3px;box-shadow:0 8px 30px rgba(255,215,0,0.4);transition:all 0.3s;font-family:'Exo 2',sans-serif;}
   .btn-start:hover{transform:scale(1.08) translateY(-2px);box-shadow:0 12px 40px rgba(255,215,0,0.6);}
 
-  /* GAME */
   #game{display:none;min-height:100vh;}
-
-  /* HEADER */
   .game-header{background:linear-gradient(90deg,var(--dark-red),var(--red),var(--dark-red));padding:11px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 20px rgba(0,0,0,0.5);position:sticky;top:0;z-index:50;border-bottom:3px solid var(--gold);}
   .header-left{display:flex;align-items:center;gap:10px;}
   .header-logo{font-size:28px;}
@@ -50,7 +45,6 @@
   .stat-label{font-size:9px;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:1px;}
   .stat-value{font-size:19px;font-weight:900;color:var(--gold);}
 
-  /* PROGRESS */
   .progress-section{background:var(--green);padding:14px 22px;border-bottom:3px solid #1a4d1a;position:relative;overflow:hidden;}
   .progress-section::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.03) 0,rgba(255,255,255,0.03) 1px,transparent 1px,transparent 80px);}
   .progress-label{display:flex;justify-content:space-between;margin-bottom:7px;font-size:11px;color:rgba(255,255,255,0.65);font-weight:700;}
@@ -66,10 +60,7 @@
   .station-dot.current{background:white;border-color:white;box-shadow:0 0 9px white;animation:pulse 1s ease-in-out infinite;}
   @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.4);}}
 
-  /* CONTENT */
   .game-content{display:flex;flex-direction:column;align-items:center;padding:26px 14px 56px;}
-
-  /* LEVEL CARD */
   .level-card{max-width:720px;width:100%;background:linear-gradient(145deg,#1e1e1e,#2a2a2a);border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 0 1px rgba(255,255,255,0.04);animation:cardSlide 0.45s ease-out;}
   @keyframes cardSlide{0%{opacity:0;transform:translateY(28px) scale(0.95);}100%{opacity:1;transform:translateY(0) scale(1);}}
   .level-header{background:linear-gradient(135deg,var(--dark-red),var(--red));padding:18px 26px;display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--gold);}
@@ -116,25 +107,20 @@
   .try-dot.used{background:var(--red);box-shadow:0 0 6px rgba(204,0,0,0.6);}
   .tries-label{font-size:10px;color:rgba(255,255,255,0.38);margin-left:4px;}
 
-  /* CONCEPT BOX */
   .concept-box{max-width:720px;width:100%;margin-top:18px;background:rgba(255,255,255,0.025);border-radius:11px;border:1px solid rgba(255,255,255,0.065);padding:14px 20px;display:flex;gap:13px;align-items:flex-start;}
   .concept-icon{font-size:22px;flex-shrink:0;margin-top:2px;}
   .concept-text{font-size:12px;color:rgba(255,255,255,0.48);line-height:1.65;}
   .concept-text strong{color:rgba(255,255,255,0.75);}
 
-  /* DIFF BADGE */
   .diff-badge{display:inline-block;padding:2px 9px;border-radius:18px;font-size:9px;text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-left:7px;vertical-align:middle;}
   .diff-easy{background:rgba(0,204,68,0.18);color:#00cc44;border:1px solid rgba(0,204,68,0.28);}
   .diff-medium{background:rgba(255,165,0,0.18);color:#ffa500;border:1px solid rgba(255,165,0,0.28);}
   .diff-hard{background:rgba(204,0,0,0.18);color:#ff6666;border:1px solid rgba(204,0,0,0.28);}
 
-  /* TOAST */
   .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(18px);background:#1e1e1e;border:1px solid rgba(255,255,255,0.09);border-radius:11px;padding:12px 26px;font-size:14px;font-weight:700;color:white;box-shadow:0 8px 28px rgba(0,0,0,0.5);z-index:200;opacity:0;transition:all 0.28s;pointer-events:none;max-width:90vw;text-align:center;}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-  .toast.success{border-color:rgba(0,204,68,0.38);color:#00cc44;}
   .toast.error{border-color:rgba(255,51,51,0.38);color:#ff6666;}
 
-  /* GOAL OVERLAY */
   .goal-overlay{display:none;position:fixed;inset:0;z-index:150;background:rgba(0,0,0,0.87);align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px;}
   .goal-overlay.show{display:flex;}
   .goal-text{font-size:clamp(46px,13vw,96px);font-weight:900;color:var(--gold);text-shadow:0 0 40px rgba(255,215,0,0.8);animation:goalPop 0.55s cubic-bezier(0.34,1.56,0.64,1) forwards;letter-spacing:4px;}
@@ -143,7 +129,6 @@
   .goal-next-btn{margin-top:26px;padding:13px 38px;background:linear-gradient(135deg,var(--gold),#ffa500);color:var(--dark);font-size:17px;font-weight:900;border:none;border-radius:50px;cursor:pointer;font-family:'Exo 2',sans-serif;animation:fadeIn 0.4s 0.65s ease both;transition:transform 0.2s;}
   .goal-next-btn:hover{transform:scale(1.06);}
 
-  /* YELLOW CARD */
   .card-modal{display:none;position:fixed;inset:0;z-index:160;background:rgba(0,0,0,0.82);align-items:center;justify-content:center;}
   .card-modal.show{display:flex;}
   .yellow-card-inner{background:#ffcc00;border-radius:12px;padding:28px 36px;text-align:center;max-width:320px;animation:cardFlip 0.38s ease;box-shadow:0 18px 55px rgba(0,0,0,0.5);}
@@ -154,13 +139,12 @@
   .btn-try-again{padding:11px 28px;background:#1a1a1a;color:white;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Exo 2',sans-serif;transition:transform 0.2s;}
   .btn-try-again:hover{transform:scale(1.05);}
 
-  /* SCOREBOARD */
   .scoreboard{display:none;position:fixed;top:0;right:0;bottom:0;width:300px;background:#161616;border-left:1px solid rgba(255,255,255,0.07);padding:18px;overflow-y:auto;z-index:80;box-shadow:-7px 0 28px rgba(0,0,0,0.5);}
   .scoreboard.open{display:block;animation:slideIn 0.28s ease;}
   @keyframes slideIn{from{transform:translateX(100%);}to{transform:translateX(0);}}
   .scoreboard-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.09);}
   .scoreboard-title{font-size:15px;font-weight:900;color:var(--gold);}
-  .btn-close-score{background:none;border:none;color:rgba(255,255,255,0.45);font-size:19px;cursor:pointer;transition:color 0.2s;}
+  .btn-close-score{background:none;border:none;color:rgba(255,255,255,0.45);font-size:19px;cursor:pointer;}
   .btn-close-score:hover{color:white;}
   .score-item{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:7px;margin-bottom:7px;background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.055);}
   .score-item.current-item{background:rgba(204,0,0,0.13);border-color:rgba(204,0,0,0.28);}
@@ -173,7 +157,6 @@
   .btn-scoreboard{position:fixed;bottom:22px;right:22px;z-index:70;width:50px;height:50px;border-radius:50%;border:2px solid rgba(255,255,255,0.18);background:var(--dark-red);color:white;font-size:20px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,0.4);transition:all 0.3s;display:none;}
   .btn-scoreboard:hover{transform:scale(1.1);background:var(--red);}
 
-  /* FINAL */
   #final-screen{display:none;min-height:100vh;background:radial-gradient(ellipse at center,#cc0000 0%,#660000 50%,#1a0000 100%);align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:28px;position:relative;overflow:hidden;}
   #final-screen.show{display:flex;}
   .trophy-anim{font-size:clamp(76px,18vw,130px);animation:trophyFloat 2s ease-in-out infinite alternate,trophyGlow 1.5s ease-in-out infinite alternate;margin-bottom:18px;}
@@ -189,8 +172,7 @@
   .btn-replay{padding:14px 40px;background:linear-gradient(135deg,var(--gold),#ffa500);color:var(--dark);font-size:17px;font-weight:900;border:none;border-radius:50px;cursor:pointer;font-family:'Exo 2',sans-serif;transition:transform 0.2s;}
   .btn-replay:hover{transform:scale(1.06);}
 
-  /* DIFFICULTY BANNER */
-  .diff-banner{text-align:center;padding:10px;font-size:13px;font-weight:700;letter-spacing:1px;margin-bottom:0;}
+  .diff-banner{text-align:center;padding:10px;font-size:13px;font-weight:700;letter-spacing:1px;}
   .diff-banner.easy{background:rgba(0,204,68,0.18);color:#00cc44;}
   .diff-banner.medium{background:rgba(255,165,0,0.18);color:#ffa500;}
   .diff-banner.hard{background:rgba(204,0,0,0.18);color:#ff9999;}
@@ -206,7 +188,6 @@
 
 <div class="confetti-container" id="confetti"></div>
 
-<!-- SPLASH -->
 <div id="splash">
   <div class="splash-logo">⚽</div>
   <div class="splash-title">Ο ΔΡΟΜΟΣ ΠΡΟΣ ΤΟ ΕΥΡΩΠΑΪΚΟ</div>
@@ -235,14 +216,12 @@
   <button class="btn-start" onclick="startGame()">🏆 ΑΡΧΙΖΕΙ Ο ΑΓΩΝΑΣ!</button>
 </div>
 
-<!-- GOAL OVERLAY -->
 <div class="goal-overlay" id="goalOverlay">
   <div class="goal-text" id="goalText">ΓΚΟΟΟΛ!</div>
-  <div class="goal-sub" id="goalSub">Εξαιρετικά! Προχωράς!</div>
+  <div class="goal-sub" id="goalSub">Εξαιρετικά!</div>
   <button class="goal-next-btn" onclick="nextLevel()">➡️ Επόμενος Σταθμός</button>
 </div>
 
-<!-- YELLOW CARD -->
 <div class="card-modal" id="cardModal">
   <div class="yellow-card-inner">
     <div class="yellow-card-icon">🟨</div>
@@ -252,7 +231,6 @@
   </div>
 </div>
 
-<!-- GAME -->
 <div id="game">
   <div class="game-header">
     <div class="header-left">
@@ -270,9 +248,7 @@
   <div class="diff-banner" id="diffBanner"></div>
   <div class="progress-section">
     <div class="progress-label">
-      <span>🏟️ Εκκίνηση</span>
-      <span id="progressLabel">0 / 8 σταθμοί</span>
-      <span>🏆 Τρόπαιο</span>
+      <span>🏟️ Εκκίνηση</span><span id="progressLabel">0 / 8 σταθμοί</span><span>🏆 Τρόπαιο</span>
     </div>
     <div class="field-track">
       <div class="field-line"></div>
@@ -288,7 +264,6 @@
   </div>
 </div>
 
-<!-- FINAL -->
 <div id="final-screen">
   <div class="confetti-container" id="finalConfetti" style="display:block;position:fixed;"></div>
   <div class="trophy-anim">🏆</div>
@@ -313,317 +288,73 @@
 </div>
 
 <script>
-// ============================================================
-//  ΓΡΙΦΟΙ ΑΝΑ ΕΠΙΠΕΔΟ ΔΥΣΚΟΛΙΑΣ
-// ============================================================
 const LEVELS_BY_DIFF = {
-
-  // ==================== 🟢 EASY ====================
-  easy: [
-    {
-      id:1, icon:"🎟️", station:"Τα Εκδοτήρια", title:"Το Πρώτο Εισιτήριο",
-      topic:"Φυσικοί Αριθμοί – Απλές Πράξεις",
-      concept:"Κάνουμε πρώτα πολλαπλασιασμό, μετά πρόσθεση: αριστερά → δεξιά.",
-      conceptIcon:"📐",
-      story:"Φτάνεις στα εκδοτήρια του <strong>Καραϊσκάκη</strong>. Ο ελεγκτής σου ζητά να βρεις πόσα χρήματα μαζεύτηκαν!",
-      puzzle:`Ο Ολυμπιακός πούλησε <span class="math-expr">200 εισιτήρια × 15€</span> και <span class="math-expr">50 VIP × 30€</span>.<br><br>Πόσα ευρώ μάζεψε συνολικά;`,
-      answer:"4500", hints:["💡 Υπολόγισε πρώτα: 200 × 15 = ?","💡 200×15=3000 και 50×30=1500","💡 3000 + 1500 = 4500€"]
-    },
-    {
-      id:2, icon:"⚽", station:"Το Τερέν", title:"Τα Χιλιόμετρα της Προθέρμανσης",
-      topic:"Δεκαδικοί Αριθμοί – Πρόσθεση",
-      concept:"Για πρόσθεση δεκαδικών: στηλώνουμε την υποδιαστολή κατακόρυφα.",
-      conceptIcon:"🔢",
-      story:"Ο <strong>Μαρτίνς</strong> κάνει προθέρμανση στο γήπεδο. Τρέχει 2 σπριντ.",
-      puzzle:`Ο παίκτης έτρεξε <span class="math-expr">2,5 km</span> και μετά άλλα <span class="math-expr">1,3 km</span>.<br><br>Πόσα χιλιόμετρα έτρεξε συνολικά;`,
-      answer:"3.8", altAnswers:["3,8"], hints:["💡 Πρόσθεσε κανονικά: 2,5 + 1,3","💡 Δεκαδικά + δεκαδικά: 5+3=8 δέκατα","💡 2+1=3 μονάδες → 3,8 km"]
-    },
-    {
-      id:3, icon:"👕", station:"Αποδυτήρια", title:"Το Κλειδί Αρχηγού",
-      topic:"Κλάσματα – Πρόσθεση Ομώνυμων",
-      concept:"Ομώνυμα κλάσματα (ίδιος παρονομαστής): προσθέτουμε μόνο τους αριθμητές.",
-      conceptIcon:"➗",
-      story:"Στο ντουλάπι <strong>Νο 3/8</strong> κρύβεται το κλειδί. Βρες αν το άθροισμα φτάνει εκεί!",
-      puzzle:`Υπολόγισε: <span class="math-expr">1/8 + 2/8</span><br><br>Δώσε το αποτέλεσμα ως κλάσμα (γράψε μόνο τον αριθμητή, ο παρονομαστής είναι 8).`,
-      answer:"3", altAnswers:["3/8"], hints:["💡 Ίδιος παρονομαστής → πρόσθεσε αριθμητές","💡 1+2=?","💡 3/8 → γράψε 3"]
-    },
-    {
-      id:4, icon:"📊", station:"Γραφείο Αναλυτών", title:"Μέσος Όρος Γκολ",
-      topic:"Μέση Τιμή",
-      concept:"Μέση τιμή = Άθροισμα ÷ Πλήθος. Βήμα 1: άθροισμα. Βήμα 2: διαίρεση.",
-      conceptIcon:"📈",
-      story:"Ο <strong>scout</strong> παρακολουθεί 3 αγώνες ενός νέου παίκτη για να αποφασίσει τη μεταγραφή.",
-      puzzle:`Ο παίκτης σκόραρε: <span class="math-expr">2, 4, 6</span> γκολ στους 3 αγώνες.<br><br>Ποιος είναι ο Μέσος Όρος;`,
-      answer:"4", hints:["💡 Άθροισμα: 2+4+6=?","💡 Άθροισμα=12. Διαίρεσε με τον αριθμό αγώνων.","💡 12 ÷ 3 = 4"]
-    },
-    {
-      id:5, icon:"📋", station:"Πίνακας Τακτικής", title:"Βρες τους Βαθμούς",
-      topic:"Εξίσωση 1ου Βαθμού (Απλή)",
-      concept:"Σε εξίσωση x + α = β → x = β − α. Μεταφέρουμε τον σταθερό όρο στο δεξί μέλος.",
-      conceptIcon:"⚙️",
-      story:"Ο <strong>προπονητής</strong> γνωρίζει ότι μετά από τη σημερινή νίκη ο Ολυμπιακός θα φτάσει τους 50 βαθμούς!",
-      puzzle:`Ο Ολυμπιακός έχει <span class="math-expr">x βαθμούς</span>. Με 8 βαθμούς από τους επόμενους αγώνες θα φτάσει τους 50.<br><br>Λύσε: <span class="math-expr">x + 8 = 50</span>`,
-      answer:"42", hints:["💡 Μεταφέρεις το +8 στο δεξί ως −8","💡 x = 50 − 8","💡 x = 42 βαθμοί"]
-    },
-    {
-      id:6, icon:"🛍️", station:"Red Store", title:"Χαλί Ερυθρόλευκο",
-      topic:"Εμβαδόν Ορθογωνίου",
-      concept:"Εμβαδόν ορθογωνίου = βάση × ύψος. Το αποτέλεσμα μετριέται σε τετραγωνικές μονάδες.",
-      conceptIcon:"📏",
-      story:"Στο <strong>Red Store</strong> θέλεις να αγοράσεις ένα ερυθρόλευκο χαλί για την τάξη σου!",
-      puzzle:`Το χαλί έχει βάση <span class="math-expr">4 m</span> και ύψος <span class="math-expr">3 m</span>.<br><br>Ποιο είναι το εμβαδόν σε m²;`,
-      answer:"12", hints:["💡 Εμβαδόν = βάση × ύψος","💡 4 × 3 = ?","💡 Ε = 12 m²"]
-    },
-    {
-      id:7, icon:"⭕", station:"Κεντρικός Κύκλος", title:"Η Γωνία Πάσας",
-      topic:"Γωνίες – Παραπληρωματικές",
-      concept:"Παραπληρωματικές γωνίες αθροίζουν 180°. Αν η μία είναι ω, η άλλη = 180° − ω.",
-      conceptIcon:"📐",
-      story:"Ο <strong>μεσοεπιθετικός</strong> πρέπει να βρει τη σωστή γωνία πάσας για να ξεγελάσει τον τερματοφύλακα.",
-      puzzle:`Η γωνία της πάσας είναι <strong>παραπληρωματική</strong> της γωνίας <span class="math-expr">150°</span>.<br><br>Πόσες μοίρες είναι;`,
-      answer:"30", hints:["💡 Παραπληρωματικές γωνίες → άθροισμα = 180°","💡 180° − 150° = ?","💡 180 − 150 = 30°"]
-    },
-    {
-      id:8, icon:"🔢", station:"Matrix Γηπέδου", title:"Φανέλα Πρωταθλητή",
-      topic:"Αριθμητικά Μοτίβα",
-      concept:"Αριθμητική ακολουθία: εντόπισε τη σταθερή διαφορά d (κοινή διαφορά) και πρόσθεσέ τη.",
-      conceptIcon:"🔮",
-      story:"Ο <strong>τεχνικός διευθυντής</strong> κρύβει τον κωδικό του τροπαίου σε αριθμούς φανελών. Βρες τον επόμενο!",
-      puzzle:`Βρες τον επόμενο αριθμό:<br><br><span class="math-expr">2 → 5 → 8 → 11 → ?</span>`,
-      answer:"14", hints:["💡 Υπολόγισε τη διαφορά: 5−2=?","💡 Η κοινή διαφορά είναι 3.","💡 11 + 3 = 14"]
-    }
+  easy:[
+    {id:1,icon:"🎟️",station:"Τα Εκδοτήρια",title:"Το Πρώτο Εισιτήριο",topic:"Φυσικοί Αριθμοί – Απλές Πράξεις",concept:"Κάνουμε πρώτα πολλαπλασιασμό, μετά πρόσθεση.",conceptIcon:"📐",story:"Φτάνεις στα εκδοτήρια του <strong>Καραϊσκάκη</strong>. Βρες τα συνολικά έσοδα!",puzzle:`Ο Ολυμπιακός πούλησε <span class="math-expr">200 εισιτήρια × 15€</span> και <span class="math-expr">50 VIP × 30€</span>.<br><br>Πόσα € συνολικά;`,answer:"4500",hints:["💡 Υπολόγισε κάθε κατηγορία ξεχωριστά","💡 200×15=3000 και 50×30=1500","💡 3000+1500=4500"]},
+    {id:2,icon:"⚽",station:"Το Τερέν",title:"Χιλιόμετρα Προθέρμανσης",topic:"Δεκαδικοί Αριθμοί – Πρόσθεση",concept:"Για πρόσθεση δεκαδικών: στηλώνουμε την υποδιαστολή κατακόρυφα.",conceptIcon:"🔢",story:"Ο <strong>Μαρτίνς</strong> κάνει 2 σπριντ προθέρμανσης.",puzzle:`Έτρεξε <span class="math-expr">2,5 km</span> και μετά <span class="math-expr">1,3 km</span>.<br><br>Πόσα km συνολικά;`,answer:"3.8",altAnswers:["3,8"],hints:["💡 Πρόσθεσε: 2,5+1,3","💡 Δεκαδικά: 5+3=8","💡 2+1=3 → 3,8 km"]},
+    {id:3,icon:"👕",station:"Αποδυτήρια",title:"Κλειδί Αρχηγού",topic:"Κλάσματα – Πρόσθεση Ομώνυμων",concept:"Ομώνυμα κλάσματα: προσθέτουμε μόνο τους αριθμητές.",conceptIcon:"➗",story:"Στο ντουλάπι <strong>Νο 3/8</strong> κρύβεται το κλειδί!",puzzle:`Υπολόγισε: <span class="math-expr">1/8 + 2/8</span><br><br>Γράψε μόνο τον αριθμητή.`,answer:"3",altAnswers:["3/8"],hints:["💡 Ίδιος παρονομαστής → πρόσθεσε αριθμητές","💡 1+2=?","💡 3"]},
+    {id:4,icon:"📊",station:"Γραφείο Αναλυτών",title:"Μέσος Όρος Γκολ",topic:"Μέση Τιμή",concept:"Μέση τιμή = Άθροισμα ÷ Πλήθος.",conceptIcon:"📈",story:"Ο <strong>scout</strong> παρακολουθεί 3 αγώνες ενός νέου παίκτη.",puzzle:`Γκολ: <span class="math-expr">2, 4, 6</span><br><br>Μέσος Όρος;`,answer:"4",hints:["💡 2+4+6=?","💡 Άθροισμα=12, Πλήθος=3","💡 12÷3=4"]},
+    {id:5,icon:"📋",station:"Πίνακας Τακτικής",title:"Βαθμοί Ολυμπιακού",topic:"Εξίσωση 1ου Βαθμού (Απλή)",concept:"x+α=β → x=β−α.",conceptIcon:"⚙️",story:"Με 8 βαθμούς παραπάνω ο <strong>Ολυμπιακός</strong> φτάνει τους 50!",puzzle:`Λύσε: <span class="math-expr">x + 8 = 50</span>`,answer:"42",hints:["💡 x=50−8","💡 42"]},
+    {id:6,icon:"🛍️",station:"Red Store",title:"Χαλί Ερυθρόλευκο",topic:"Εμβαδόν Ορθογωνίου",concept:"Εμβαδόν = βάση × ύψος.",conceptIcon:"📏",story:"Θέλεις να αγοράσεις χαλί <strong>ερυθρόλευκο</strong> για την τάξη!",puzzle:`Βάση <span class="math-expr">4 m</span>, ύψος <span class="math-expr">3 m</span>.<br><br>Εμβαδόν (m²);`,answer:"12",hints:["💡 Ε=βάση×ύψος","💡 4×3=?","💡 12 m²"]},
+    {id:7,icon:"⭕",station:"Κεντρικός Κύκλος",title:"Γωνία Πάσας",topic:"Γωνίες – Παραπληρωματικές",concept:"Παραπληρωματικές → άθροισμα 180°.",conceptIcon:"📐",story:"Ο <strong>μεσοεπιθετικός</strong> βρίσκει τη γωνία πάσας.",puzzle:`Παραπληρωματική της <span class="math-expr">150°</span>;`,answer:"30",hints:["💡 Παραπληρωματικές → 180°","💡 180−150=?","💡 30°"]},
+    {id:8,icon:"🔢",station:"Matrix Γηπέδου",title:"Φανέλα Πρωταθλητή",topic:"Αριθμητικά Μοτίβα",concept:"Αριθμητική ακολουθία: βρες d και πρόσθεσέ το.",conceptIcon:"🔮",story:"Βρες τον κωδικό κρυμμένο σε φανέλες!",puzzle:`<span class="math-expr">2 → 5 → 8 → 11 → ?</span>`,answer:"14",hints:["💡 5−2=?","💡 d=3","💡 11+3=14"]}
   ],
-
-  // ==================== 🟡 MEDIUM ====================
-  medium: [
-    {
-      id:1, icon:"🎟️", station:"Τα Εκδοτήρια", title:"Μαγικό Εισιτήριο",
-      topic:"Φυσικοί Αριθμοί & Προτεραιότητα Πράξεων",
-      concept:"Προτεραιότητα: παρενθέσεις → δυνάμεις → × ÷ → + −",
-      conceptIcon:"📐",
-      story:"Φτάνεις στα εκδοτήρια του <strong>Γεώργιος Καραϊσκάκης</strong>. Βρες τον κωδικό!",
-      puzzle:`Υπολόγισε:<br><br><span class="math-expr">2 · (15 + 5) + 3 · (10² − 80) + 1200</span>`,
-      answer:"1300", hints:["💡 Παρενθέσεις πρώτα: (15+5)=20 και (10²−80)=?","💡 10²=100 → (100−80)=20","💡 2·20 + 3·20 + 1200 = 40+60+1200 = 1300"]
-    },
-    {
-      id:2, icon:"⚽", station:"Το Τερέν", title:"Ύψος Γρασιδιού",
-      topic:"Δεκαδικοί Αριθμοί – Σύγκριση & Πρόσθεση",
-      concept:"Για σύγκριση δεκαδικών: εξετάζουμε ψηφίο-ψηφίο από αριστερά.",
-      conceptIcon:"🔢",
-      story:"Ο μαθηματικός αναλυτής μετρά το γρασίδι σε <strong>3 σημεία</strong> πριν τον αγώνα.",
-      puzzle:`Τα ύψη είναι <span class="math-expr">2,45 cm</span>, <span class="math-expr">2,7 cm</span> και <span class="math-expr">2,105 cm</span>.<br><br>Πρόσθεσε τα <strong>δύο μικρότερα</strong>.`,
-      answer:"4.555", altAnswers:["4,555"], hints:["💡 Διάταξε: 2,105 < 2,45 < 2,7","💡 Τα δύο μικρότερα: 2,105 και 2,45","💡 2,105 + 2,450 = 4,555"]
-    },
-    {
-      id:3, icon:"👕", station:"Αποδυτήρια", title:"Κλειδί Αρχηγού",
-      topic:"Κλάσματα – Πρόσθεση Ετερώνυμων",
-      concept:"ΕΚΠ ονομαστών → ομώνυμα → πρόσθεση αριθμητών.",
-      conceptIcon:"➗",
-      story:"Το κλειδί κρύβεται στο ντουλάπι με αριθμό ίσο με το παρακάτω άθροισμα.",
-      puzzle:`<span class="math-expr">1/2 + 1/3 + 1/6</span> = ?<br><br>Δώσε τον ακέραιο αριθμό.`,
-      answer:"1", hints:["💡 ΕΚΠ(2,3,6)=6","💡 3/6 + 2/6 + 1/6 = 6/6","💡 6/6 = 1"]
-    },
-    {
-      id:4, icon:"📊", station:"Γραφείο Αναλυτών", title:"Στατιστική Επίδοσης",
-      topic:"Μέση Τιμή",
-      concept:"ΜΟ = Άθροισμα ÷ Πλήθος. Χρησιμοποιείται παντού στα αθλητικά.",
-      conceptIcon:"📈",
-      story:"Ο scout παρακολουθεί <strong>5 αγώνες</strong> ενός επιθετικού.",
-      puzzle:`Γκολ: <span class="math-expr">2, 1, 3, 0, 4</span><br><br>Ποιος είναι ο Μέσος Όρος;`,
-      answer:"2", hints:["💡 Άθροισμα: 2+1+3+0+4=?","💡 Άθροισμα=10. Πλήθος=5.","💡 10÷5=2"]
-    },
-    {
-      id:5, icon:"📋", station:"Πίνακας Τακτικής", title:"Εξισώσεις & Ποσοστά",
-      topic:"Εξίσωση 1ου Βαθμού & Ποσοστά",
-      concept:"Εξίσωση: μεταφορά όρων. Ποσοστό: (%) ÷ 100 × σύνολο.",
-      conceptIcon:"⚙️",
-      story:"Ο <strong>Μεντιλίμπαρ</strong> χρειάζεται δύο υπολογισμούς πριν τον αγώνα.",
-      multiPart:true,
-      subQuestions:[
-        {label:"Ερώτηση Α – Εξίσωση",text:"Λύσε: 2x − 10 = 130",answer:"70",hints:["2x=140","x=70"]},
-        {label:"Ερώτηση Β – Ποσοστά",text:"Το 80% των 500 πασών ήταν εύστοχες. Πόσες;",answer:"400",hints:["80%=0,8","500×0,8=400"]}
-      ],
-      hints:["💡 Α: μεταφέρεις −10 στο δεξί ως +10","💡 Α: 2x=140 → x=70, Β: 80÷100×500","💡 Α: 70, Β: 400"]
-    },
-    {
-      id:6, icon:"🛍️", station:"Red Store", title:"Εμβαδόν Ορθογωνίου",
-      topic:"Γεωμετρία – Εμβαδόν & Κλάσματα",
-      concept:"Ε = βάση × ύψος. Το 3/5 της βάσης = (3/5)×βάση.",
-      conceptIcon:"📏",
-      story:"Ένα χαλί με ερυθρόλευκα χρώματα στο Red Store χρειάζεται μέτρηση.",
-      puzzle:`Βάση <span class="math-expr">5 m</span>, ύψος = <span class="math-expr">3/5</span> της βάσης.<br><br>Εμβαδόν (m²);`,
-      answer:"15", hints:["💡 Ύψος = (3/5)×5=?","💡 Ύψος=3m","💡 5×3=15 m²"]
-    },
-    {
-      id:7, icon:"⭕", station:"Κεντρικός Κύκλος", title:"Παραπληρωματικές Γωνίες",
-      topic:"Γεωμετρία – Γωνίες",
-      concept:"Παραπληρωματικές → 180°. Συμπληρωματικές → 90°.",
-      conceptIcon:"📐",
-      story:"Ο μεσοεπιθετικός πρέπει να υπολογίσει τη γωνία για να ξεγελάσει την άμυνα.",
-      puzzle:`Η γωνία πάσας είναι παραπληρωματική της <span class="math-expr">120°</span>.<br><br>Πόσες μοίρες;`,
-      answer:"60", hints:["💡 Παραπληρωματικές → άθροισμα 180°","💡 180°−120°=?","💡 60°"]
-    },
-    {
-      id:8, icon:"🔢", station:"Matrix Γηπέδου", title:"Αριθμητικό Μοτίβο",
-      topic:"Αριθμητική Ακολουθία",
-      concept:"Κοινή διαφορά d: ο κάθε όρος = προηγούμενος + d.",
-      conceptIcon:"🔮",
-      story:"Ο τεχνικός διευθυντής κρύβει τον κωδικό σε μια ακολουθία φανελών.",
-      puzzle:`<span class="math-expr">4 → 11 → 18 → 25 → ?</span>`,
-      answer:"32", hints:["💡 11−4=?","💡 Κοινή διαφορά d=7","💡 25+7=32"]
-    }
+  medium:[
+    {id:1,icon:"🎟️",station:"Τα Εκδοτήρια",title:"Μαγικό Εισιτήριο",topic:"Φυσικοί Αριθμοί & Προτεραιότητα Πράξεων",concept:"Προτεραιότητα: παρενθέσεις → δυνάμεις → ×÷ → +−",conceptIcon:"📐",story:"Φτάνεις στα εκδοτήρια του <strong>Γεώργιος Καραϊσκάκης</strong>. Βρες τον κωδικό!",puzzle:`<span class="math-expr">2·(15+5) + 3·(10²−80) + 1200</span>`,answer:"1300",hints:["💡 Παρενθέσεις: (15+5)=20, (10²−80)=?","💡 10²=100 → (100−80)=20","💡 2·20+3·20+1200=1300"]},
+    {id:2,icon:"⚽",station:"Το Τερέν",title:"Ύψος Γρασιδιού",topic:"Δεκαδικοί – Σύγκριση & Πρόσθεση",concept:"Σύγκριση δεκαδικών: ψηφίο-ψηφίο από αριστερά.",conceptIcon:"🔢",story:"Ο αναλυτής μετρά γρασίδι σε <strong>3 σημεία</strong>.",puzzle:`Ύψη: <span class="math-expr">2,45</span>, <span class="math-expr">2,7</span>, <span class="math-expr">2,105</span> cm.<br><br>Πρόσθεσε τα <strong>δύο μικρότερα</strong>.`,answer:"4.555",altAnswers:["4,555"],hints:["💡 2,105<2,45<2,7","💡 Τα δύο μικρότερα: 2,105 και 2,45","💡 2,105+2,450=4,555"]},
+    {id:3,icon:"👕",station:"Αποδυτήρια",title:"Κλειδί Αρχηγού",topic:"Κλάσματα – Ετερώνυμα",concept:"ΕΚΠ ονομαστών → ομώνυμα → πρόσθεση.",conceptIcon:"➗",story:"Το κλειδί κρύβεται στο ντουλάπι ίσο με το άθροισμα.",puzzle:`<span class="math-expr">1/2 + 1/3 + 1/6</span> = ? (ακέραιος)`,answer:"1",hints:["💡 ΕΚΠ(2,3,6)=6","💡 3/6+2/6+1/6=6/6","💡 1"]},
+    {id:4,icon:"📊",station:"Γραφείο Αναλυτών",title:"Στατιστική Επίδοσης",topic:"Μέση Τιμή",concept:"ΜΟ = Άθροισμα ÷ Πλήθος.",conceptIcon:"📈",story:"Scout παρακολουθεί <strong>5 αγώνες</strong>.",puzzle:`Γκολ: <span class="math-expr">2, 1, 3, 0, 4</span><br><br>ΜΟ;`,answer:"2",hints:["💡 2+1+3+0+4=?","💡 10÷5","💡 2"]},
+    {id:5,icon:"📋",station:"Πίνακας Τακτικής",title:"Εξισώσεις & Ποσοστά",topic:"Εξίσωση 1ου Βαθμού & Ποσοστά",concept:"Ποσοστό: (%)÷100 × σύνολο.",conceptIcon:"⚙️",story:"Ο <strong>Μεντιλίμπαρ</strong> χρειάζεται δύο υπολογισμούς.",multiPart:true,subQuestions:[{label:"Ερώτηση Α – Εξίσωση",text:"Λύσε: 2x − 10 = 130",answer:"70",hints:["2x=140","x=70"]},{label:"Ερώτηση Β – Ποσοστά",text:"80% των 500 πασών. Πόσες εύστοχες;",answer:"400",hints:["80%=0,8","500×0,8=400"]}],hints:["💡 Α: 2x=140→x=70","💡 Β: 80÷100×500","💡 Α:70, Β:400"]},
+    {id:6,icon:"🛍️",station:"Red Store",title:"Εμβαδόν με Κλάσμα",topic:"Γεωμετρία – Εμβαδόν & Κλάσματα",concept:"Ε=βάση×ύψος. Ύψος=(3/5)×βάση.",conceptIcon:"📏",story:"Χαλί ερυθρόλευκο στο <strong>Red Store</strong>.",puzzle:`Βάση <span class="math-expr">5 m</span>, ύψος = <span class="math-expr">3/5</span> της βάσης.<br><br>Εμβαδόν (m²);`,answer:"15",hints:["💡 (3/5)×5=?","💡 Ύψος=3m","💡 5×3=15"]},
+    {id:7,icon:"⭕",station:"Κεντρικός Κύκλος",title:"Παραπληρωματικές",topic:"Γωνίες – Παραπληρωματικές",concept:"Παραπληρωματικές → 180°. Συμπληρωματικές → 90°.",conceptIcon:"📐",story:"Υπολόγισε γωνία για να ξεγελάσεις την άμυνα.",puzzle:`Παραπληρωματική της <span class="math-expr">120°</span>;`,answer:"60",hints:["💡 180°−120°","💡 60°"]},
+    {id:8,icon:"🔢",station:"Matrix Γηπέδου",title:"Αριθμητικό Μοτίβο",topic:"Αριθμητική Ακολουθία",concept:"Κοινή διαφορά d: κάθε όρος=προηγούμενος+d.",conceptIcon:"🔮",story:"Κωδικός κρυμμένος σε ακολουθία φανελών.",puzzle:`<span class="math-expr">4 → 11 → 18 → 25 → ?</span>`,answer:"32",hints:["💡 11−4=?","💡 d=7","💡 25+7=32"]}
   ],
-
-  // ==================== 🔴 HARD ====================
-  hard: [
-    {
-      id:1, icon:"🎟️", station:"Τα Εκδοτήρια", title:"Κωδικός VIP Θύρας",
-      topic:"Φυσικοί Αριθμοί – Σύνθετη Παράσταση",
-      concept:"Σε σύνθετες παραστάσεις: εφαρμόζεις προτεραιότητα βήμα-βήμα από μέσα προς τα έξω.",
-      conceptIcon:"📐",
-      story:"Η VIP θύρα του <strong>Καραϊσκάκη</strong> χρειάζεται σύνθετο κωδικό — μόνο οι καλύτεροι μαθηματικοί μπαίνουν!",
-      puzzle:`Υπολόγισε:<br><br><span class="math-expr">5 · (3² + 2³) − 4 · (20 − 3) + 500</span>`,
-      answer:"517", hints:["💡 Παρενθέσεις: 3²+2³=9+8=17 και (20−3)=17","💡 5·17=85 και 4·17=68","💡 85−68+500=517"]
-    },
-    {
-      id:2, icon:"⚽", station:"Το Τερέν", title:"Ανάλυση Σπριντ",
-      topic:"Δεκαδικοί Αριθμοί – Διαφορά & Σύγκριση",
-      concept:"Διαφορά δεκαδικών: στηλώνουμε σωστά (ίδια θέση υποδιαστολής) και αφαιρούμε.",
-      conceptIcon:"🔢",
-      story:"Ο αναλυτής δεδομένων του Ολυμπιακού μετρά <strong>3 σπριντ</strong> για να αξιολογήσει τον παίκτη.",
-      puzzle:`Αποστάσεις σπριντ: <span class="math-expr">12,75 m</span>, <span class="math-expr">15,3 m</span>, <span class="math-expr">8,125 m</span>.<br><br>Βρες τη <strong>διαφορά</strong> του μεγαλύτερου μείον το μικρότερο.`,
-      answer:"7.175", altAnswers:["7,175"], hints:["💡 Μεγαλύτερο: 15,3. Μικρότερο: 8,125","💡 15,300 − 8,125 = ?","💡 15,300 − 8,125 = 7,175"]
-    },
-    {
-      id:3, icon:"👕", station:"Αποδυτήρια", title:"Κλάσματα Αρχηγού",
-      topic:"Κλάσματα – Πρόσθεση & Αφαίρεση Ετερώνυμων",
-      concept:"ΕΚΠ(4,3,6)=12 → μετατρέπουμε όλα σε 12ατα πριν πράξουμε.",
-      conceptIcon:"➗",
-      story:"Ο <strong>αρχηγός</strong> μοιράζει τακτικές κάρτες στους παίκτες. Πόσες φανέλες απομένουν;",
-      puzzle:`Υπολόγισε:<br><br><span class="math-expr">3/4 − 1/3 + 1/6</span><br><br>Δώσε το κλάσμα (αριθμητή/παρονομαστή → π.χ. για 7/12 γράψε 7).`,
-      answer:"7", altAnswers:["7/12"], hints:["💡 ΕΚΠ(4,3,6)=12","💡 9/12 − 4/12 + 2/12","💡 (9−4+2)/12 = 7/12 → γράψε 7"]
-    },
-    {
-      id:4, icon:"📊", station:"Γραφείο Αναλυτών", title:"Στόχος Μέσου Όρου",
-      topic:"Μέση Τιμή – Αντίστροφο Πρόβλημα",
-      concept:"Αν θέλω ΜΟ=Μ σε n+1 αγώνες: νέα τιμή = (n+1)·Μ − άθροισμα προηγούμενων.",
-      conceptIcon:"📈",
-      story:"Ο <strong>επιθετικός</strong> θέλει να φτάσει ΜΟ 3 γκολ ανά αγώνα ώσπου να τελειώσουν οι 7 αγώνες.",
-      puzzle:`Στους 6 πρώτους αγώνες σκόραρε: <span class="math-expr">1, 3, 2, 4, 0, 2</span>.<br><br>Πόσα γκολ χρειάζεται στον <strong>7ο αγώνα</strong> για να φτάσει ΜΟ = 3;`,
-      answer:"9", hints:["💡 Άθροισμα 6 αγώνων: 1+3+2+4+0+2=12","💡 Για ΜΟ=3 σε 7 αγώνες: χρειάζεσαι 7×3=21 γκολ","💡 21−12=9 γκολ στον 7ο αγώνα"]
-    },
-    {
-      id:5, icon:"📋", station:"Πίνακας Τακτικής", title:"Εξίσωση & Αύξηση",
-      topic:"Εξίσωση 1ου Βαθμού & Ποσοστιαία Μεταβολή",
-      concept:"Αύξηση κατά x%: νέα τιμή = παλιά × (1 + x/100). Μείωση: × (1 − x/100).",
-      conceptIcon:"⚙️",
-      story:"Ο <strong>οικονομικός διευθυντής</strong> κάνει δύο σημαντικούς υπολογισμούς για τη σεζόν.",
-      multiPart:true,
-      subQuestions:[
-        {label:"Ερώτηση Α – Εξίσωση",text:"Λύσε: 3x + 7 = 52",answer:"15",hints:["3x=45","x=15"]},
-        {label:"Ερώτηση Β – Ποσοστιαία Αύξηση",text:"Το εισιτήριο κόστιζε 1.200€. Αυξήθηκε κατά 25%. Νέα τιμή;",answer:"1500",hints:["1200 × 1,25","1200 + 300 = 1500"]}
-      ],
-      hints:["💡 Α: 3x=52−7=45 → x=?","💡 Α: x=15. Β: 1200×(1+25/100)","💡 Α:15, Β:1500"]
-    },
-    {
-      id:6, icon:"🛍️", station:"Red Store", title:"Εμβαδόν Τριγώνου",
-      topic:"Γεωμετρία – Εμβαδόν Τριγώνου",
-      concept:"Εμβαδόν τριγώνου = (βάση × ύψος) ÷ 2. Η διαφορά από ορθογώνιο: διαιρούμε με 2.",
-      conceptIcon:"📏",
-      story:"Το νέο τριγωνικό <strong>λογότυπο του Ολυμπιακού</strong> θα ραφτεί σε κάθε φανέλα. Υπολόγισε το εμβαδόν του!",
-      puzzle:`Τρίγωνο με βάση <span class="math-expr">10 m</span> και ύψος <span class="math-expr">8 m</span>.<br><br>Εμβαδόν (m²);`,
-      answer:"40", hints:["💡 Ε = (βάση × ύψος) ÷ 2","💡 (10 × 8) ÷ 2 = 80 ÷ 2","💡 Ε = 40 m²"]
-    },
-    {
-      id:7, icon:"⭕", station:"Κεντρικός Κύκλος", title:"Γωνία Άμυνας",
-      topic:"Γεωμετρία – Εξίσωση με Γωνίες",
-      concept:"Αν δύο παραπληρωματικές γωνίες έχουν λόγο 1:2 → η μικρή=60°, η μεγάλη=120°.",
-      conceptIcon:"📐",
-      story:"Δύο αμυντικοί σχηματίζουν παραπληρωματικές γωνίες. Η μία είναι <strong>διπλάσια</strong> της άλλης.",
-      puzzle:`Δύο παραπληρωματικές γωνίες όπου η μία είναι <strong>διπλάσια</strong> της άλλης.<br><br>Ποια είναι η <strong>μεγαλύτερη</strong> γωνία (σε μοίρες);`,
-      answer:"120", hints:["💡 Έστω μικρή=x → μεγάλη=2x","💡 x+2x=180° → 3x=180 → x=60°","💡 Μεγαλύτερη=2×60=120°"]
-    },
-    {
-      id:8, icon:"🔢", station:"Matrix Γηπέδου", title:"Σύνθετο Μοτίβο",
-      topic:"Ακολουθία – Γεωμετρικός Λόγος",
-      concept:"Γεωμετρική ακολουθία: κάθε όρος = προηγούμενος × σταθερός λόγος q. Βρες τον q!",
-      conceptIcon:"🔮",
-      story:"Ο <strong>τεχνικός διευθυντής</strong> χρησιμοποιεί κωδικό από γεωμετρική ακολουθία — μόνο ο Θρύλος τον σπάει!",
-      puzzle:`Βρες τον επόμενο αριθμό:<br><br><span class="math-expr">3 → 7 → 15 → 31 → ?</span>`,
-      answer:"63", hints:["💡 Δες αν υπάρχει μοτίβο: κάθε όρος × 2 + ?","💡 3×2+1=7, 7×2+1=15, 15×2+1=31","💡 31×2+1=63"]
-    }
+  hard:[
+    {id:1,icon:"🎟️",station:"Τα Εκδοτήρια",title:"Κωδικός VIP Θύρας",topic:"Φυσικοί Αριθμοί – Σύνθετη Παράσταση",concept:"Σύνθετη παράσταση: εφάρμοσε προτεραιότητα βήμα-βήμα.",conceptIcon:"📐",story:"Η VIP θύρα χρειάζεται σύνθετο κωδικό — μόνο οι καλύτεροι μπαίνουν!",puzzle:`<span class="math-expr">5·(3²+2³) − 4·(20−3) + 500</span>`,answer:"517",hints:["💡 3²+2³=9+8=17 και (20−3)=17","💡 5·17=85, 4·17=68","💡 85−68+500=517"]},
+    {id:2,icon:"⚽",station:"Το Τερέν",title:"Ανάλυση Σπριντ",topic:"Δεκαδικοί – Διαφορά",concept:"Διαφορά δεκαδικών: στήλωσε σωστά κι αφαίρεσε.",conceptIcon:"🔢",story:"Ο αναλυτής μετρά <strong>3 σπριντ</strong> παίκτη.",puzzle:`Σπριντ: <span class="math-expr">12,75 m</span>, <span class="math-expr">15,3 m</span>, <span class="math-expr">8,125 m</span>.<br><br>Διαφορά μεγαλύτερου − μικρότερου;`,answer:"7.175",altAnswers:["7,175"],hints:["💡 Μεγαλύτερο:15,3 Μικρότερο:8,125","💡 15,300−8,125","💡 7,175"]},
+    {id:3,icon:"👕",station:"Αποδυτήρια",title:"Κλάσματα Αρχηγού",topic:"Κλάσματα – Πράξεις Ετερώνυμων",concept:"ΕΚΠ(4,3,6)=12 → μετατρέπουμε όλα σε 12ατα.",conceptIcon:"➗",story:"Ο <strong>αρχηγός</strong> μοιράζει τακτικές κάρτες.",puzzle:`<span class="math-expr">3/4 − 1/3 + 1/6</span><br><br>Γράψε τον αριθμητή (παρ.=12).`,answer:"7",altAnswers:["7/12"],hints:["💡 ΕΚΠ(4,3,6)=12","💡 9/12−4/12+2/12","💡 7/12→γράψε 7"]},
+    {id:4,icon:"📊",station:"Γραφείο Αναλυτών",title:"Στόχος ΜΟ",topic:"Μέση Τιμή – Αντίστροφο",concept:"Για ΜΟ=Μ σε n+1 αγώνες: νέα τιμή=(n+1)·Μ−άθροισμα.",conceptIcon:"📈",story:"Ο παίκτης θέλει ΜΟ=3 σε 7 αγώνες.",puzzle:`6 αγώνες: <span class="math-expr">1,3,2,4,0,2</span>.<br><br>Γκολ στον <strong>7ο</strong> για ΜΟ=3;`,answer:"9",hints:["💡 Άθροισμα 6 αγώνων=12","💡 7×3=21 σύνολο","💡 21−12=9"]},
+    {id:5,icon:"📋",station:"Πίνακας Τακτικής",title:"Εξίσωση & Αύξηση",topic:"Εξίσωση & Ποσοστιαία Μεταβολή",concept:"Αύξηση κατά x%: νέα=παλιά×(1+x/100).",conceptIcon:"⚙️",story:"Ο <strong>οικονομικός διευθυντής</strong> κάνει δύο υπολογισμούς.",multiPart:true,subQuestions:[{label:"Ερώτηση Α – Εξίσωση",text:"Λύσε: 3x + 7 = 52",answer:"15",hints:["3x=45","x=15"]},{label:"Ερώτηση Β – Αύξηση 25%",text:"Εισιτήριο 1.200€, αύξηση 25%. Νέα τιμή;",answer:"1500",hints:["1200×1,25","1500"]}],hints:["💡 Α: 3x=45→x=15","💡 Β: 1200×1,25","💡 Α:15, Β:1500"]},
+    {id:6,icon:"🛍️",station:"Red Store",title:"Εμβαδόν Τριγώνου",topic:"Γεωμετρία – Εμβαδόν Τριγώνου",concept:"Ε=(βάση×ύψος)÷2.",conceptIcon:"📏",story:"Το τριγωνικό <strong>λογότυπο</strong> ραβεται σε κάθε φανέλα!",puzzle:`Τρίγωνο: βάση <span class="math-expr">10 m</span>, ύψος <span class="math-expr">8 m</span>.<br><br>Εμβαδόν (m²);`,answer:"40",hints:["💡 Ε=(βάση×ύψος)÷2","💡 (10×8)÷2=80÷2","💡 40 m²"]},
+    {id:7,icon:"⭕",station:"Κεντρικός Κύκλος",title:"Γωνία Άμυνας",topic:"Γωνίες – Εξίσωση",concept:"x+2x=180°→3x=180°→x=60°.",conceptIcon:"📐",story:"Δύο αμυντικοί — η μία γωνία είναι <strong>διπλάσια</strong> της άλλης.",puzzle:`Δύο παραπληρωματικές, η μία διπλάσια της άλλης.<br><br>Ποια η <strong>μεγαλύτερη</strong> (μοίρες);`,answer:"120",hints:["💡 x+2x=180°","💡 3x=180→x=60","💡 2×60=120°"]},
+    {id:8,icon:"🔢",station:"Matrix Γηπέδου",title:"Σύνθετο Μοτίβο",topic:"Ακολουθία – Κανόνας ×2+1",concept:"Βρες τον κανόνα (×2+1) και εφάρμοσέ τον.",conceptIcon:"🔮",story:"Σύνθετος κωδικός — μόνο ο <strong>Θρύλος</strong> τον σπάει!",puzzle:`<span class="math-expr">3 → 7 → 15 → 31 → ?</span>`,answer:"63",hints:["💡 Κάθε όρος ×2+?","💡 3×2+1=7, 7×2+1=15","💡 31×2+1=63"]}
   ]
 };
 
-// ============================================================
-//  GAME STATE
-// ============================================================
-let difficulty = 'easy';
-let LEVELS = [];
-let currentLevel = 0;
-let score = 0;
-let hintsUsed = 0;
-let startTime = null;
-let timerInterval = null;
-let triesLeft = Infinity;
-let hintsLeft = Infinity;
-let hintShown = false;
-let hintIndex = 0;
-
-const DIFF_CONFIG = {
-  easy:   {tries:Infinity, hints:Infinity, label:"🟢 Νέος Παίκτης",   scoreMultiplier:1,   cssClass:"easy"},
-  medium: {tries:3,        hints:2,        label:"🟡 Επαγγελματίας", scoreMultiplier:1.5, cssClass:"medium"},
-  hard:   {tries:2,        hints:1,        label:"🔴 Θρύλος",        scoreMultiplier:2,   cssClass:"hard"}
+let difficulty='easy',LEVELS=[],currentLevel=0,score=0,hintsUsed=0;
+let startTime=null,timerInterval=null,triesLeft=Infinity,hintsLeft=Infinity;
+let hintShown=false,hintIndex=0;
+const DIFF_CONFIG={
+  easy:{tries:Infinity,hints:Infinity,label:"🟢 Νέος Παίκτης",scoreMultiplier:1,cssClass:"easy"},
+  medium:{tries:3,hints:2,label:"🟡 Επαγγελματίας",scoreMultiplier:1.5,cssClass:"medium"},
+  hard:{tries:2,hints:1,label:"🔴 Θρύλος",scoreMultiplier:2,cssClass:"hard"}
 };
 
-// ============================================================
-//  AUDIO
-// ============================================================
-let audioCtx = null;
+let audioCtx=null;
 function getAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();return audioCtx;}
 function playGoal(){try{const c=getAudio();[523,659,784,1047].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(0.28,c.currentTime+i*0.12);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+i*0.12+0.28);o.start(c.currentTime+i*0.12);o.stop(c.currentTime+i*0.12+0.28);});}catch(e){}}
 function playWhistle(){try{const c=getAudio(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='square';o.frequency.setValueAtTime(880,c.currentTime);o.frequency.setValueAtTime(1100,c.currentTime+0.08);o.frequency.setValueAtTime(880,c.currentTime+0.16);g.gain.setValueAtTime(0.13,c.currentTime);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.38);o.start(c.currentTime);o.stop(c.currentTime+0.38);}catch(e){}}
 function playTrophy(){try{const c=getAudio();[523,659,784,1047,1047,784,1047].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(0.22,c.currentTime+i*0.17);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+i*0.17+0.32);o.start(c.currentTime+i*0.17);o.stop(c.currentTime+i*0.17+0.32);});}catch(e){}}
 
-// ============================================================
-//  INIT
-// ============================================================
-function selectDiff(el, diff){
-  document.querySelectorAll('.diff-card').forEach(c=>c.classList.remove('selected'));
-  el.classList.add('selected');
-  difficulty=diff;
-}
+function selectDiff(el,diff){document.querySelectorAll('.diff-card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');difficulty=diff;}
 
 function startGame(){
   LEVELS=LEVELS_BY_DIFF[difficulty];
-  const cfg=DIFF_CONFIG[difficulty];
-  triesLeft=cfg.tries; hintsLeft=cfg.hints;
-
+  const cfg=DIFF_CONFIG[difficulty];triesLeft=cfg.tries;hintsLeft=cfg.hints;
   document.getElementById('splash').style.display='none';
   document.getElementById('game').style.display='block';
   document.getElementById('btnScoreboard').style.display='block';
-
-  const banner=document.getElementById('diffBanner');
-  banner.textContent=cfg.label+' — '+({easy:'Απλοί γρίφοι, απεριόριστη βοήθεια',medium:'Μέτρια δυσκολία, 3 προσπάθειες',hard:'Σύνθετα προβλήματα, 2 προσπάθειες'}[difficulty]);
-  banner.className='diff-banner '+cfg.cssClass;
-
-  buildStationDots();
-  renderScoreboard();
-  renderLevel();
-  startTime=Date.now();
-  timerInterval=setInterval(updateTimer,1000);
+  const b=document.getElementById('diffBanner');
+  b.textContent=cfg.label+' — '+({easy:'Απλοί γρίφοι · Απεριόριστη βοήθεια',medium:'Μέτρια δυσκολία · 3 προσπάθειες · 2 βοήθειες',hard:'Σύνθετα προβλήματα · 2 προσπάθειες · 1 βοήθεια'}[difficulty]);
+  b.className='diff-banner '+cfg.cssClass;
+  buildStationDots();renderScoreboard();renderLevel();
+  startTime=Date.now();timerInterval=setInterval(updateTimer,1000);
 }
 
-// ============================================================
-//  TIMER
-// ============================================================
 function updateTimer(){const e=Math.floor((Date.now()-startTime)/1000);document.getElementById('timerDisplay').textContent=fmt(e);}
 function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
 function getElapsed(){return fmt(Math.floor((Date.now()-startTime)/1000));}
 
-// ============================================================
-//  PROGRESS
-// ============================================================
 function buildStationDots(){
   const c=document.getElementById('stationDots');c.innerHTML='';
   LEVELS.forEach((_,i)=>{const d=document.createElement('div');d.className='station-dot'+(i===0?' current':'');d.id='dot_'+i;c.appendChild(d);});
@@ -637,58 +368,33 @@ function updateProgress(){
   LEVELS.forEach((_,i)=>{const d=document.getElementById('dot_'+i);if(d)d.className='station-dot'+(i<currentLevel?' done':i===currentLevel?' current':'');});
 }
 
-// ============================================================
-//  RENDER LEVEL
-// ============================================================
 function renderLevel(){
   const cfg=DIFF_CONFIG[difficulty];
-  triesLeft=cfg.tries; hintsLeft=cfg.hints; hintShown=false; hintIndex=0;
-  updateProgress(); renderScoreboard();
-
+  triesLeft=cfg.tries;hintsLeft=cfg.hints;hintShown=false;hintIndex=0;
+  updateProgress();renderScoreboard();
   const lv=LEVELS[currentLevel];
-  const diffClass='diff-'+difficulty;
-  const diffLabel=cfg.label;
-
   let triesDots='';
-  if(cfg.tries!==Infinity){
-    for(let t=0;t<cfg.tries;t++)triesDots+=`<div class="try-dot" id="try_${t}"></div>`;
-    triesDots=`<div class="tries-row">${triesDots}<span class="tries-label">Προσπάθειες</span></div>`;
-  }
-
+  if(cfg.tries!==Infinity){for(let t=0;t<cfg.tries;t++)triesDots+=`<div class="try-dot" id="try_${t}"></div>`;triesDots=`<div class="tries-row">${triesDots}<span class="tries-label">Προσπάθειες</span></div>`;}
   const hintsRem=cfg.hints===Infinity?'∞':hintsLeft;
-  let puzzleHTML='';
-  if(lv.multiPart){
-    puzzleHTML=`<div class="puzzle-label">🧩 Λύσε και τα δύο μέρη</div>
-      <div class="sub-questions" id="subQuestions">
-        ${lv.subQuestions.map((sq,qi)=>`
-          <div class="sub-q">
-            <div class="sub-q-label">${sq.label}</div>
-            <div class="sub-q-text">${sq.text}</div>
-            <input type="number" id="subInput_${qi}" placeholder="Απάντηση..." onkeydown="if(event.key==='Enter')submitAnswer()" />
-          </div>`).join('')}
-      </div>`;
-  } else {
-    puzzleHTML=`<div class="puzzle-label">🧩 Ερώτηση</div><div class="puzzle-text">${lv.puzzle}</div>`;
-  }
-
+  let pHTML=lv.multiPart
+    ?`<div class="puzzle-label">🧩 Λύσε και τα δύο μέρη</div><div class="sub-questions">${lv.subQuestions.map((sq,qi)=>`<div class="sub-q"><div class="sub-q-label">${sq.label}</div><div class="sub-q-text">${sq.text}</div><input type="number" id="subInput_${qi}" placeholder="Απάντηση..." onkeydown="if(event.key==='Enter')submitAnswer()"/></div>`).join('')}</div>`
+    :`<div class="puzzle-label">🧩 Ερώτηση</div><div class="puzzle-text">${lv.puzzle}</div>`;
   document.getElementById('levelCard').innerHTML=`
     <div class="level-header">
       <div class="level-icon">${lv.icon}</div>
       <div class="level-info">
         <div class="level-badge">Σταθμός ${lv.id} – ${lv.station}</div>
-        <div class="level-title">${lv.title} <span class="diff-badge ${diffClass}">${diffLabel}</span></div>
+        <div class="level-title">${lv.title} <span class="diff-badge diff-${difficulty}">${DIFF_CONFIG[difficulty].label}</span></div>
         <div class="level-topic">📚 ${lv.topic}</div>
       </div>
       <div class="level-number">${String(lv.id).padStart(2,'0')}</div>
     </div>
     <div class="level-story">${lv.story}</div>
     <div class="level-body">
-      ${puzzleHTML}
-      ${lv.multiPart?`<div class="input-area" style="margin-top:16px"><button class="btn-submit" style="flex:1" onclick="submitAnswer()">⚽ Σουτ!</button></div>`:`
-      <div class="input-area">
-        <input type="number" class="answer-input" id="mainAnswer" placeholder="Η απάντησή σου..." onkeydown="if(event.key==='Enter')submitAnswer()" />
-        <button class="btn-submit" onclick="submitAnswer()">⚽ Σουτ!</button>
-      </div>`}
+      ${pHTML}
+      ${lv.multiPart
+        ?`<div class="input-area" style="margin-top:16px"><button class="btn-submit" style="flex:1" onclick="submitAnswer()">⚽ Σουτ!</button></div>`
+        :`<div class="input-area"><input type="number" class="answer-input" id="mainAnswer" placeholder="Η απάντησή σου..." onkeydown="if(event.key==='Enter')submitAnswer()"/><button class="btn-submit" onclick="submitAnswer()">⚽ Σουτ!</button></div>`}
       ${triesDots}
       <div class="level-tools">
         <button class="btn-hint" id="hintBtn" onclick="showHint()">💡 Βοήθεια (${hintsRem} απομένουν)</button>
@@ -696,166 +402,92 @@ function renderLevel(){
       </div>
       <div class="hint-box" id="hintBox"></div>
     </div>`;
-
-  document.getElementById('conceptBox').innerHTML=`
-    <div class="concept-icon">${lv.conceptIcon}</div>
-    <div class="concept-text"><strong>Μαθηματικό Εργαλείο:</strong> ${lv.concept}</div>`;
-
+  document.getElementById('conceptBox').innerHTML=`<div class="concept-icon">${lv.conceptIcon}</div><div class="concept-text"><strong>Μαθηματικό Εργαλείο:</strong> ${lv.concept}</div>`;
   setTimeout(()=>{const i=document.getElementById('mainAnswer')||document.getElementById('subInput_0');if(i)i.focus();},80);
 }
 
-// ============================================================
-//  HINT
-// ============================================================
 function showHint(){
   const cfg=DIFF_CONFIG[difficulty];
   if(cfg.hints!==Infinity&&hintsLeft<=0){showToast("❌ Δεν έχεις άλλες βοήθειες!",'error');return;}
-  const lv=LEVELS[currentLevel];
-  const box=document.getElementById('hintBox');
-  const btn=document.getElementById('hintBtn');
-
+  const lv=LEVELS[currentLevel],box=document.getElementById('hintBox'),btn=document.getElementById('hintBtn');
   if(!hintShown){hintsUsed++;if(cfg.hints!==Infinity)hintsLeft--;}
   hintShown=true;
-
   const idx=Math.min(hintIndex,lv.hints.length-1);
   box.innerHTML=`<strong>Βοήθεια ${idx+1}/${lv.hints.length}:</strong> ${lv.hints[idx]}`;
-  box.classList.add('show');
-  hintIndex=Math.min(hintIndex+1,lv.hints.length-1);
-
+  box.classList.add('show');hintIndex=Math.min(hintIndex+1,lv.hints.length-1);
   const rem=cfg.hints===Infinity?'∞':hintsLeft;
   btn.textContent=`💡 Επόμενη Βοήθεια (${rem} απομένουν)`;
   if(cfg.hints!==Infinity&&hintsLeft<=0)btn.disabled=true;
 }
 
-// ============================================================
-//  SUBMIT
-// ============================================================
 function submitAnswer(){
   const lv=LEVELS[currentLevel];
   if(lv.multiPart){
     let ok=true;
-    lv.subQuestions.forEach((sq,qi)=>{
-      const inp=document.getElementById('subInput_'+qi);
-      if(!inp||!checkVal(inp.value.trim().replace(',','.'),sq))ok=false;
-    });
-    ok?handleCorrect():handleWrong("Κάποια απάντηση δεν είναι σωστή!");
-    return;
+    lv.subQuestions.forEach((sq,qi)=>{const inp=document.getElementById('subInput_'+qi);if(!inp||!chk(inp.value.trim().replace(',','.'),sq))ok=false;});
+    ok?handleCorrect():handleWrong("Κάποια απάντηση δεν είναι σωστή!");return;
   }
-  const inp=document.getElementById('mainAnswer');
-  if(!inp)return;
-  const raw=inp.value.trim().replace(',','.');
-  checkVal(raw,lv)?handleCorrect(inp):handleWrong("Λάθος! Ξαναπροσπάθησε.",inp);
+  const inp=document.getElementById('mainAnswer');if(!inp)return;
+  chk(inp.value.trim().replace(',','.'),lv)?handleCorrect(inp):handleWrong("Λάθος! Ξαναπροσπάθησε.",inp);
 }
-
-function checkVal(raw,lv){
+function chk(raw,lv){
   if(raw===lv.answer)return true;
   if(lv.altAnswers&&lv.altAnswers.includes(raw))return true;
   const n=parseFloat(raw),c=parseFloat(lv.answer.replace(',','.'));
   return !isNaN(n)&&!isNaN(c)&&Math.abs(n-c)<0.001;
 }
-
 function handleCorrect(inp){
   const cfg=DIFF_CONFIG[difficulty];
-  const base=100*(currentLevel+1);
-  const bonus=hintShown?0:50;
-  score+=Math.round((base+bonus)*cfg.scoreMultiplier);
+  score+=Math.round((100*(currentLevel+1)+(hintShown?0:50))*cfg.scoreMultiplier);
   document.getElementById('scoreDisplay').textContent=score;
   if(inp){inp.classList.remove('wrong');inp.classList.add('correct');}
-  playGoal(); launchConfetti(); showGoalOverlay();
+  playGoal();launchConfetti();showGoalOverlay();
 }
-
 function handleWrong(msg,inp){
   playWhistle();
   if(inp){inp.classList.remove('correct');inp.classList.add('wrong');setTimeout(()=>inp.classList.remove('wrong'),550);}
   const cfg=DIFF_CONFIG[difficulty];
   if(cfg.tries!==Infinity){
     triesLeft--;
-    const dot=document.getElementById('try_'+(cfg.tries-triesLeft-1));
-    if(dot)dot.classList.add('used');
-    if(triesLeft<=0){
-      showYellowCard("Εξαντλήθηκαν οι προσπάθειές σου! Δες τη βοήθεια για να προχωρήσεις.",true);
-      showHint();showHint();
-      triesLeft=cfg.tries;
-      for(let t=0;t<cfg.tries;t++){const d=document.getElementById('try_'+t);if(d)d.classList.remove('used');}
-      return;
-    }
+    const dot=document.getElementById('try_'+(cfg.tries-triesLeft-1));if(dot)dot.classList.add('used');
+    if(triesLeft<=0){showYellowCard("Εξαντλήθηκαν οι προσπάθειές σου! Δες βοήθεια.",true);showHint();showHint();triesLeft=cfg.tries;for(let t=0;t<cfg.tries;t++){const d=document.getElementById('try_'+t);if(d)d.classList.remove('used');}return;}
     showYellowCard(msg+' Απομένουν '+triesLeft+' προσπάθειες.');
-  } else {
-    showYellowCard(msg);
-  }
+  }else showYellowCard(msg);
 }
 
-// ============================================================
-//  GOAL
-// ============================================================
 const GOAL_MSGS=["ΓΚΟΟΟΛ! Εκπληκτικό!","ΓΚΟΛ! Τι ωραία λύση!","ΓΚΟΛ! Ο Ολυμπιακός προελαύνει!","ΓΚΟΛ! Είσαι αστέρι!","ΓΚΟΛ! Πρωταθλητής!","ΓΚΟΛ! Άριστα!","ΓΚΟΛ! Συνέχισε έτσι!","ΓΚΟΛ! Το τρόπαιο πλησιάζει!"];
 function showGoalOverlay(){
   const ov=document.getElementById('goalOverlay');
   document.getElementById('goalText').textContent=GOAL_MSGS[currentLevel]||"ΓΚΟΟΟΛ!";
   const next=currentLevel+1;
-  document.getElementById('goalSub').textContent=next<LEVELS.length?`Σταθμός ${currentLevel+1} done! → ${LEVELS[next].station}`:'Τελευταίος σταθμός! Προς απονομή!';
+  document.getElementById('goalSub').textContent=next<LEVELS.length?`✅ Σταθμός ${currentLevel+1} done! → ${LEVELS[next].station}`:'Τελευταίος σταθμός! Προς απονομή!';
   ov.querySelector('.goal-next-btn').textContent=next<LEVELS.length?'➡️ Επόμενος Σταθμός':'🏆 Παραλαβή Τροπαίου!';
   ov.classList.add('show');
 }
-function nextLevel(){
-  document.getElementById('goalOverlay').classList.remove('show');
-  currentLevel++;
-  if(currentLevel>=LEVELS.length)showFinalScreen();else renderLevel();
-}
+function nextLevel(){document.getElementById('goalOverlay').classList.remove('show');currentLevel++;if(currentLevel>=LEVELS.length)showFinalScreen();else renderLevel();}
 
-// ============================================================
-//  YELLOW CARD
-// ============================================================
-function showYellowCard(msg,hint){
-  document.getElementById('cardMsg').textContent=msg;
-  document.querySelector('.btn-try-again').textContent=hint?'💡 Δες Βοήθεια':'🔄 Ξανά';
-  document.getElementById('cardModal').classList.add('show');
-}
+function showYellowCard(msg,hint){document.getElementById('cardMsg').textContent=msg;document.querySelector('.btn-try-again').textContent=hint?'💡 Δες Βοήθεια':'🔄 Ξανά';document.getElementById('cardModal').classList.add('show');}
 function closeCard(){document.getElementById('cardModal').classList.remove('show');}
+function skipLevel(){if(confirm('Παράλειψη "'+LEVELS[currentLevel].title+'"; (Δεν κερδίζεις πόντους)')){currentLevel++;if(currentLevel>=LEVELS.length)showFinalScreen();else renderLevel();}}
 
-// ============================================================
-//  SKIP
-// ============================================================
-function skipLevel(){
-  if(confirm('Παράλειψη σταθμού "'+LEVELS[currentLevel].title+'"; (Δεν κερδίζεις πόντους)')){
-    currentLevel++;
-    if(currentLevel>=LEVELS.length)showFinalScreen();else renderLevel();
-  }
-}
-
-// ============================================================
-//  SCOREBOARD
-// ============================================================
 function renderScoreboard(){
   document.getElementById('scoreboardList').innerHTML=LEVELS.map((lv,i)=>{
     const done=i<currentLevel,cur=i===currentLevel;
-    return `<div class="score-item ${done?'done-item':cur?'current-item':''}">
-      <div class="score-icon">${lv.icon}</div>
-      <div class="score-info"><div class="score-name">${lv.title}</div><div class="score-topic">${lv.station}</div></div>
-      <div class="score-status">${done?'✅':cur?'▶️':'🔒'}</div>
-    </div>`;
+    return `<div class="score-item ${done?'done-item':cur?'current-item':''}"><div class="score-icon">${lv.icon}</div><div class="score-info"><div class="score-name">${lv.title}</div><div class="score-topic">${lv.station}</div></div><div class="score-status">${done?'✅':cur?'▶️':'🔒'}</div></div>`;
   }).join('');
 }
 function toggleScoreboard(){document.getElementById('scoreboard').classList.toggle('open');}
 
-// ============================================================
-//  CONFETTI
-// ============================================================
 function launchConfetti(){
   const c=document.getElementById('confetti');c.style.display='block';c.innerHTML='';
-  const cols=['#CC0000','#FFFFFF','#FFD700','#FF6600','#FF0000'];
-  for(let i=0;i<55;i++){const p=document.createElement('div');p.className='confetti-piece';p.style.cssText=`left:${Math.random()*100}%;background:${cols[i%cols.length]};width:${6+Math.random()*7}px;height:${6+Math.random()*7}px;border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*0.4}s;`;c.appendChild(p);}
+  ['#CC0000','#FFFFFF','#FFD700','#FF6600','#FF0000'].forEach((col,ci)=>{for(let i=0;i<11;i++){const p=document.createElement('div');p.className='confetti-piece';p.style.cssText=`left:${Math.random()*100}%;background:${col};width:${6+Math.random()*7}px;height:${6+Math.random()*7}px;border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*0.4}s;`;c.appendChild(p);}});
   setTimeout(()=>{c.style.display='none';c.innerHTML='';},3200);
 }
 function launchFinalConfetti(){
   const c=document.getElementById('finalConfetti');c.innerHTML='';
-  const cols=['#CC0000','#FFFFFF','#FFD700','#FF6600','#ff3333','#ffffff','#cc9900'];
-  for(let i=0;i<110;i++){const p=document.createElement('div');p.className='confetti-piece';p.style.cssText=`left:${Math.random()*100}%;background:${cols[i%cols.length]};width:${8+Math.random()*9}px;height:${8+Math.random()*9}px;border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*1}s;`;c.appendChild(p);}
+  ['#CC0000','#FFFFFF','#FFD700','#FF6600','#ff3333','#cc9900'].forEach(col=>{for(let i=0;i<18;i++){const p=document.createElement('div');p.className='confetti-piece';p.style.cssText=`left:${Math.random()*100}%;background:${col};width:${8+Math.random()*9}px;height:${8+Math.random()*9}px;border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()}s;`;c.appendChild(p);}});
 }
 
-// ============================================================
-//  TOAST
-// ============================================================
 function showToast(msg,type){
   let t=document.getElementById('toast');
   if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t);}
@@ -863,19 +495,14 @@ function showToast(msg,type){
   clearTimeout(t._tmr);t._tmr=setTimeout(()=>t.classList.remove('show'),2800);
 }
 
-// ============================================================
-//  FINAL
-// ============================================================
 function showFinalScreen(){
-  clearInterval(timerInterval);
-  playTrophy();launchFinalConfetti();
+  clearInterval(timerInterval);playTrophy();launchFinalConfetti();
   document.getElementById('game').style.display='none';
   document.getElementById('btnScoreboard').style.display='none';
-  const fs=document.getElementById('final-screen');fs.classList.add('show');
+  document.getElementById('final-screen').classList.add('show');
   document.getElementById('finalScore').textContent=score;
   document.getElementById('finalTime').textContent=getElapsed();
   document.getElementById('finalHints').textContent=hintsUsed;
-
   const cfg=DIFF_CONFIG[difficulty];
   const maxScore=LEVELS.reduce((s,lv,i)=>s+Math.round((100*(i+1)+50)*cfg.scoreMultiplier),0);
   const pct=score/maxScore;
@@ -884,23 +511,12 @@ function showFinalScreen(){
   else if(pct>=.70){grade="✅ ΛΙΑΝ ΚΑΛΩΣ – Αξιόπιστος Παίκτης!";gs="color:#00cc44;border-color:#00cc44;background:rgba(0,204,68,0.1)";}
   else if(pct>=.50){grade="📘 ΚΑΛΩΣ – Καλή Προσπάθεια!";gs="color:#4da6ff;border-color:#4da6ff;background:rgba(77,166,255,0.1)";}
   else{grade="🔄 ΣΥΝΕΧΙΣΕ – Ξαναπροσπάθησε!";gs="color:#ff6666;border-color:#ff6666;background:rgba(255,102,102,0.1)";}
-
   const g=document.getElementById('finalGrade');g.textContent=grade;g.style.cssText=gs;
   document.getElementById('finalMsg').textContent=`Τελείωσες σε ${getElapsed()} στο επίπεδο "${cfg.label}" με σκορ ${score} πόντους. `+(hintsUsed===0?'Μηδέν βοήθειες — απόλυτος πρωταθλητής!':`Χρησιμοποίησες ${hintsUsed} βοήθεια/-ες.`);
-
   setTimeout(launchFinalConfetti,600);setTimeout(launchFinalConfetti,1500);
 }
 
-// KEYBOARD
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){
-    document.getElementById('cardModal').classList.remove('show');
-    document.getElementById('scoreboard').classList.remove('open');
-    document.getElementById('goalOverlay').classList.remove('show');
-  }
-});
-
-// Init toast
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){['cardModal','goalOverlay'].forEach(id=>document.getElementById(id).classList.remove('show'));document.getElementById('scoreboard').classList.remove('open');}});
 (function(){const t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t);})();
 </script>
 </body>
