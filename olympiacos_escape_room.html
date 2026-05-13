@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏆 Ο Δρόμος προς το Ευρωπαϊκό – Math Escape Room</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700;900&family=Roboto:wght@400;700&display=swap');
+
+  :root {
+    --red: #CC0000;
+    --dark-red: #990000;
+    --light-red: #ff3333;
+    --white: #FFFFFF;
+    --gold: #FFD700;
+    --dark: #1a1a1a;
+    --green: #2d7a2d;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Exo 2', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== CONFETTI ===== */
+  .confetti-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 9999; display: none;
+  }
+  .confetti-piece {
+    position: absolute; width: 10px; height: 10px; top: -10px;
+    animation: confetti-fall 3s linear forwards;
+  }
+  @keyframes confetti-fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ===== SPLASH SCREEN ===== */
+  #splash {
+    position: fixed; inset: 0; z-index: 100;
+    background: radial-gradient(ellipse at center, #cc0000 0%, #660000 60%, #1a0000 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 20px;
+    animation: splashBg 4s ease infinite alternate;
+  }
+  @keyframes splashBg {
+    0% { background: radial-gradient(ellipse at center, #cc0000 0%, #660000 60%, #1a0000 100%); }
+    100% { background: radial-gradient(ellipse at center, #ff0000 0%, #880000 60%, #1a0000 100%); }
+  }
+  #splash .stadium-lights {
+    position: absolute; top: 0; left: 0; right: 0; height: 200px;
+    background: linear-gradient(to bottom, rgba(255,255,200,0.15), transparent);
+  }
+  .splash-logo {
+    font-size: clamp(60px, 15vw, 120px);
+    filter: drop-shadow(0 0 30px rgba(255,215,0,0.8));
+    animation: logoFloat 2s ease-in-out infinite alternate;
+    margin-bottom: 10px;
+  }
+  @keyframes logoFloat {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-15px) scale(1.05); }
+  }
+  .splash-title {
+    font-size: clamp(22px, 5vw, 42px); font-weight: 900;
+    color: var(--gold); text-shadow: 0 0 20px rgba(255,215,0,0.6);
+    letter-spacing: 2px; margin-bottom: 8px;
+  }
+  .splash-subtitle {
+    font-size: clamp(14px, 3vw, 20px); color: rgba(255,255,255,0.85);
+    margin-bottom: 30px; max-width: 600px; line-height: 1.5;
+  }
+  .splash-badge {
+    background: rgba(255,255,255,0.1); border: 2px solid var(--gold);
+    border-radius: 50px; padding: 8px 24px; font-size: 14px;
+    color: var(--gold); margin-bottom: 30px; letter-spacing: 1px;
+  }
+
+  /* Difficulty selector */
+  .difficulty-section { margin-bottom: 30px; }
+  .difficulty-section h3 {
+    color: var(--gold); font-size: 18px; margin-bottom: 16px;
+    text-transform: uppercase; letter-spacing: 2px;
+  }
+  .difficulty-cards {
+    display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+  }
+  .diff-card {
+    background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 12px; padding: 16px 20px; cursor: pointer; transition: all 0.3s;
+    min-width: 120px; text-align: center;
+  }
+  .diff-card:hover, .diff-card.selected {
+    border-color: var(--gold); background: rgba(255,215,0,0.15);
+    transform: translateY(-3px); box-shadow: 0 8px 25px rgba(255,215,0,0.3);
+  }
+  .diff-card .diff-icon { font-size: 28px; display: block; margin-bottom: 6px; }
+  .diff-card .diff-name { font-weight: 700; font-size: 14px; color: var(--gold); }
+  .diff-card .diff-desc { font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+  .btn-start {
+    background: linear-gradient(135deg, var(--gold), #ffa500);
+    color: var(--dark); font-size: clamp(16px, 3vw, 20px); font-weight: 900;
+    padding: 16px 48px; border: none; border-radius: 50px; cursor: pointer;
+    text-transform: uppercase; letter-spacing: 3px;
+    box-shadow: 0 8px 30px rgba(255,215,0,0.4);
+    transition: all 0.3s; font-family: 'Exo 2', sans-serif;
+  }
+  .btn-start:hover {
+    transform: scale(1.08) translateY(-2px);
+    box-shadow: 0 12px 40px rgba(255,215,0,0.6);
+  }
+  .btn-start:active { transform: scale(0.98); }
+
+  /* ===== GAME CONTAINER ===== */
+  #game { display: none; min-height: 100vh; }
+
+  /* ===== HEADER ===== */
+  .game-header {
+    background: linear-gradient(90deg, var(--dark-red), var(--red), var(--dark-red));
+    padding: 12px 20px; display: flex; align-items: center;
+    justify-content: space-between; box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    position: sticky; top: 0; z-index: 50;
+    border-bottom: 3px solid var(--gold);
+  }
+  .header-left { display: flex; align-items: center; gap: 12px; }
+  .header-logo { font-size: 32px; }
+  .header-title { font-weight: 900; font-size: clamp(14px, 3vw, 20px); color: var(--gold); }
+  .header-level { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+  .header-right { display: flex; gap: 16px; align-items: center; }
+  .stat-box {
+    text-align: center; background: rgba(0,0,0,0.3); border-radius: 8px;
+    padding: 6px 14px; min-width: 70px;
+  }
+  .stat-label { font-size: 10px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1px; }
+  .stat-value { font-size: 20px; font-weight: 900; color: var(--gold); }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-section {
+    background: var(--green);
+    padding: 16px 24px;
+    border-bottom: 3px solid #1a4d1a;
+    position: relative; overflow: hidden;
+  }
+  .progress-section::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 80px);
+  }
+  .progress-label {
+    display: flex; justify-content: space-between; margin-bottom: 8px;
+    font-size: 12px; color: rgba(255,255,255,0.7); font-weight: 700;
+  }
+  .field-track {
+    position: relative; height: 44px; background: rgba(0,0,0,0.2);
+    border-radius: 8px; overflow: visible;
+  }
+  .field-line {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 100%; height: 4px; background: rgba(255,255,255,0.3);
+    border-radius: 2px;
+  }
+  .field-progress {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    height: 6px; background: linear-gradient(90deg, var(--gold), #ff6600);
+    border-radius: 3px; transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 0 12px rgba(255,215,0,0.6);
+  }
+  .goal-left, .goal-right {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    font-size: 22px; z-index: 2;
+  }
+  .goal-left { left: -8px; }
+  .goal-right { right: -8px; }
+  .ball-marker {
+    position: absolute; top: 50%; transform: translate(-50%, -50%);
+    font-size: 26px; transition: left 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+    z-index: 3; animation: ballBounce 0.5s ease-out;
+  }
+  @keyframes ballBounce {
+    0%, 100% { transform: translate(-50%, -50%); }
+    50% { transform: translate(-50%, calc(-50% - 10px)); }
+  }
+  .station-dots {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 100%; display: flex; justify-content: space-evenly; pointer-events: none;
+  }
+  .station-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.3);
+    transition: all 0.4s;
+  }
+  .station-dot.done {
+    background: var(--gold); border-color: var(--gold);
+    box-shadow: 0 0 8px rgba(255,215,0,0.8);
+  }
+  .station-dot.current {
+    background: white; border-color: white;
+    box-shadow: 0 0 10px white; animation: pulse 1s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .game-content {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 30px 16px 60px; min-height: calc(100vh - 200px);
+  }
+
+  /* ===== LEVEL CARD ===== */
+  .level-card {
+    max-width: 720px; width: 100%;
+    background: linear-gradient(145deg, #1e1e1e, #2a2a2a);
+    border-radius: 20px; overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+    animation: cardSlide 0.5s ease-out;
+  }
+  @keyframes cardSlide {
+    0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .level-header {
+    background: linear-gradient(135deg, var(--dark-red), var(--red));
+    padding: 20px 28px; display: flex; align-items: center; gap: 16px;
+    border-bottom: 3px solid var(--gold);
+  }
+  .level-icon {
+    font-size: 44px; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4));
+    flex-shrink: 0;
+  }
+  .level-info { flex: 1; }
+  .level-badge {
+    display: inline-block; background: rgba(0,0,0,0.3); border: 1px solid var(--gold);
+    border-radius: 20px; padding: 3px 12px; font-size: 11px;
+    color: var(--gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;
+  }
+  .level-title {
+    font-size: clamp(18px, 4vw, 26px); font-weight: 900; color: var(--white);
+    line-height: 1.2;
+  }
+  .level-topic {
+    font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 4px;
+  }
+  .level-number {
+    font-size: 48px; font-weight: 900; color: rgba(255,255,255,0.12);
+    font-family: 'Exo 2', sans-serif; flex-shrink: 0;
+  }
+
+  /* Story section */
+  .level-story {
+    padding: 20px 28px; background: rgba(204,0,0,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.7;
+    font-style: italic;
+  }
+  .level-story strong { color: var(--gold); font-style: normal; }
+
+  /* Puzzle area */
+  .level-body { padding: 24px 28px; }
+  .puzzle-label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 2px;
+    color: var(--gold); margin-bottom: 12px; font-weight: 700;
+  }
+  .puzzle-text {
+    font-size: clamp(15px, 3vw, 18px); line-height: 1.8; color: var(--white);
+    margin-bottom: 20px; background: rgba(255,255,255,0.04);
+    border-left: 4px solid var(--red); padding: 16px 20px; border-radius: 0 8px 8px 0;
+  }
+  .puzzle-text .math-expr {
+    display: inline-block; background: rgba(204,0,0,0.2); border-radius: 6px;
+    padding: 2px 10px; font-family: 'Courier New', monospace;
+    font-size: 1.1em; color: var(--gold); font-weight: 700; border: 1px solid rgba(204,0,0,0.4);
+  }
+
+  /* Multi-part puzzle */
+  .sub-questions { display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px; }
+  .sub-q {
+    background: rgba(255,255,255,0.04); border-radius: 10px; padding: 14px 18px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .sub-q-label { font-size: 11px; color: var(--gold); text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 8px; }
+  .sub-q-text { font-size: 14px; color: rgba(255,255,255,0.9); margin-bottom: 10px; }
+  .sub-q input {
+    width: 100%; padding: 10px 14px; background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.15); border-radius: 8px;
+    color: white; font-size: 16px; font-family: 'Exo 2', sans-serif;
+  }
+  .sub-q input:focus { outline: none; border-color: var(--gold); background: rgba(0,0,0,0.5); }
+
+  /* Input area */
+  .input-area { display: flex; gap: 12px; align-items: stretch; }
+  .answer-input {
+    flex: 1; padding: 14px 20px;
+    background: rgba(0,0,0,0.4); border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 12px; color: white; font-size: 20px; font-weight: 700;
+    font-family: 'Exo 2', sans-serif; transition: all 0.3s; text-align: center;
+  }
+  .answer-input:focus {
+    outline: none; border-color: var(--gold);
+    background: rgba(0,0,0,0.6); box-shadow: 0 0 0 3px rgba(255,215,0,0.2);
+  }
+  .answer-input.correct {
+    border-color: #00cc44; background: rgba(0,204,68,0.1);
+    animation: inputCorrect 0.5s ease;
+  }
+  .answer-input.wrong {
+    border-color: #ff3333; background: rgba(255,51,51,0.1);
+    animation: shake 0.4s ease;
+  }
+  @keyframes inputCorrect {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+  }
+
+  .btn-submit {
+    padding: 14px 28px; background: linear-gradient(135deg, var(--red), var(--dark-red));
+    border: 2px solid rgba(255,255,255,0.2); border-radius: 12px;
+    color: white; font-size: 16px; font-weight: 700; cursor: pointer;
+    transition: all 0.3s; font-family: 'Exo 2', sans-serif; white-space: nowrap;
+  }
+  .btn-submit:hover {
+    background: linear-gradient(135deg, var(--light-red), var(--red));
+    transform: translateY(-2px); box-shadow: 0 6px 20px rgba(204,0,0,0.4);
+  }
+  .btn-submit:active { transform: translateY(0); }
+
+  /* Hint & Tools */
+  .level-tools {
+    display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;
+  }
+  .btn-hint, .btn-skip {
+    padding: 8px 16px; border-radius: 8px; font-size: 13px;
+    font-weight: 700; cursor: pointer; transition: all 0.3s;
+    font-family: 'Exo 2', sans-serif; border: none;
+  }
+  .btn-hint {
+    background: rgba(255,215,0,0.15); color: var(--gold);
+    border: 1px solid rgba(255,215,0,0.3);
+  }
+  .btn-hint:hover { background: rgba(255,215,0,0.25); }
+  .btn-hint:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-skip {
+    background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .btn-skip:hover { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); }
+  .hints-left { font-size: 12px; color: rgba(255,255,255,0.4); align-self: center; margin-left: auto; }
+
+  /* Hint box */
+  .hint-box {
+    display: none; margin-top: 16px; padding: 14px 18px;
+    background: rgba(255,215,0,0.1); border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 10px; font-size: 14px; color: rgba(255,255,255,0.9);
+    line-height: 1.6;
+  }
+  .hint-box.show { display: block; animation: fadeIn 0.3s ease; }
+  .hint-box strong { color: var(--gold); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Feedback */
+  .feedback-msg {
+    display: none; margin-top: 16px; padding: 14px 20px;
+    border-radius: 10px; font-size: 15px; font-weight: 700; text-align: center;
+  }
+  .feedback-msg.correct {
+    display: block; background: rgba(0,204,68,0.15); border: 1px solid rgba(0,204,68,0.4);
+    color: #00cc44; animation: fadeIn 0.3s ease;
+  }
+  .feedback-msg.wrong {
+    display: block; background: rgba(255,51,51,0.12); border: 1px solid rgba(255,51,51,0.3);
+    color: #ff6666; animation: fadeIn 0.3s ease;
+  }
+
+  /* Tries indicator */
+  .tries-row {
+    display: flex; gap: 6px; align-items: center; margin-top: 14px;
+  }
+  .try-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(255,255,255,0.15); transition: all 0.3s;
+  }
+  .try-dot.used { background: var(--red); box-shadow: 0 0 6px rgba(204,0,0,0.6); }
+  .tries-label { font-size: 11px; color: rgba(255,255,255,0.4); margin-left: 4px; }
+
+  /* ===== CONCEPT BOX ===== */
+  .concept-box {
+    max-width: 720px; width: 100%; margin-top: 20px;
+    background: rgba(255,255,255,0.03); border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.07); padding: 16px 22px;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .concept-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+  .concept-text { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+  .concept-text strong { color: rgba(255,255,255,0.8); }
+
+  /* ===== TOAST NOTIFICATION ===== */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #1e1e1e; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
+    padding: 14px 28px; font-size: 15px; font-weight: 700; color: white;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5); z-index: 200;
+    opacity: 0; transition: all 0.3s; pointer-events: none;
+    max-width: 90vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.success { border-color: rgba(0,204,68,0.4); color: #00cc44; }
+  .toast.error { border-color: rgba(255,51,51,0.4); color: #ff6666; }
+
+  /* ===== GOAL ANIMATION ===== */
+  .goal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 150;
+    background: rgba(0,0,0,0.85); align-items: center; justify-content: center;
+    flex-direction: column; text-align: center;
+  }
+  .goal-overlay.show { display: flex; }
+  .goal-text {
+    font-size: clamp(50px, 15vw, 100px); font-weight: 900;
+    color: var(--gold); text-shadow: 0 0 40px rgba(255,215,0,0.8);
+    animation: goalPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    letter-spacing: 4px;
+  }
+  @keyframes goalPop {
+    0% { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+    60% { transform: scale(1.2) rotate(3deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+  .goal-sub {
+    font-size: clamp(16px, 4vw, 24px); color: var(--white); margin-top: 16px;
+    animation: fadeIn 0.5s 0.4s ease both;
+  }
+  .goal-next-btn {
+    margin-top: 28px; padding: 14px 40px;
+    background: linear-gradient(135deg, var(--gold), #ffa500);
+    color: var(--dark); font-size: 18px; font-weight: 900; border: none;
+    border-radius: 50px; cursor: pointer; font-family: 'Exo 2', sans-serif;
+    animation: fadeIn 0.5s 0.7s ease both; transition: transform 0.2s;
+  }
+  .goal-next-btn:hover { transform: scale(1.06); }
+
+  /* ===== FINAL SCREEN ===== */
+  #final-screen {
+    display: none; min-height: 100vh;
+    background: radial-gradient(ellipse at center, #cc0000 0%, #660000 50%, #1a0000 100%);
+    align-items: center; justify-content: center; flex-direction: column;
+    text-align: center; padding: 30px;
+  }
+  #final-screen.show { display: flex; }
+  .trophy-anim {
+    font-size: clamp(80px, 20vw, 140px);
+    animation: trophyFloat 2s ease-in-out infinite alternate,
+               trophyGlow 1.5s ease-in-out infinite alternate;
+    margin-bottom: 20px;
+  }
+  @keyframes trophyFloat {
+    0% { transform: translateY(0) rotate(-3deg) scale(1); }
+    100% { transform: translateY(-20px) rotate(3deg) scale(1.05); }
+  }
+  @keyframes trophyGlow {
+    0% { filter: drop-shadow(0 0 20px rgba(255,215,0,0.5)); }
+    100% { filter: drop-shadow(0 0 50px rgba(255,215,0,0.9)); }
+  }
+  .final-title {
+    font-size: clamp(28px, 7vw, 52px); font-weight: 900; color: var(--gold);
+    text-shadow: 0 0 30px rgba(255,215,0,0.5); margin-bottom: 12px;
+  }
+  .final-subtitle {
+    font-size: clamp(16px, 4vw, 22px); color: rgba(255,255,255,0.85);
+    max-width: 600px; line-height: 1.6; margin-bottom: 30px;
+  }
+  .final-stats {
+    display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+  .final-stat {
+    background: rgba(255,255,255,0.1); border: 2px solid rgba(255,215,0,0.4);
+    border-radius: 16px; padding: 18px 28px; min-width: 130px;
+  }
+  .final-stat-val { font-size: 36px; font-weight: 900; color: var(--gold); }
+  .final-stat-lbl { font-size: 12px; color: rgba(255,255,255,0.6); text-transform: uppercase;
+    letter-spacing: 1px; margin-top: 4px; }
+  .final-grade {
+    font-size: 28px; font-weight: 900; padding: 16px 40px;
+    border-radius: 50px; margin-bottom: 30px;
+    border: 3px solid; display: inline-block;
+  }
+  .btn-replay {
+    padding: 16px 44px; background: linear-gradient(135deg, var(--gold), #ffa500);
+    color: var(--dark); font-size: 18px; font-weight: 900; border: none;
+    border-radius: 50px; cursor: pointer; font-family: 'Exo 2', sans-serif;
+    transition: transform 0.2s;
+  }
+  .btn-replay:hover { transform: scale(1.06); }
+
+  /* ===== YELLOW CARD MODAL ===== */
+  .card-modal {
+    display: none; position: fixed; inset: 0; z-index: 160;
+    background: rgba(0,0,0,0.8); align-items: center; justify-content: center;
+  }
+  .card-modal.show { display: flex; }
+  .yellow-card-inner {
+    background: #ffcc00; border-radius: 12px; padding: 32px 40px;
+    text-align: center; max-width: 340px; animation: cardFlip 0.4s ease;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  @keyframes cardFlip {
+    0% { transform: rotateY(90deg); opacity: 0; }
+    100% { transform: rotateY(0deg); opacity: 1; }
+  }
+  .yellow-card-icon { font-size: 64px; margin-bottom: 12px; }
+  .yellow-card-title { font-size: 26px; font-weight: 900; color: #1a1a1a; margin-bottom: 8px; }
+  .yellow-card-msg { font-size: 15px; color: #333; line-height: 1.5; margin-bottom: 20px; }
+  .btn-try-again {
+    padding: 12px 30px; background: #1a1a1a; color: white; border: none;
+    border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer;
+    font-family: 'Exo 2', sans-serif; transition: transform 0.2s;
+  }
+  .btn-try-again:hover { transform: scale(1.05); }
+
+  /* ===== SCOREBOARD ===== */
+  .scoreboard {
+    display: none; position: fixed; top: 0; right: 0; bottom: 0; width: 320px;
+    background: #161616; border-left: 1px solid rgba(255,255,255,0.08);
+    padding: 20px; overflow-y: auto; z-index: 80;
+    box-shadow: -8px 0 30px rgba(0,0,0,0.5);
+  }
+  .scoreboard.open { display: block; animation: slideIn 0.3s ease; }
+  @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  .scoreboard-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .scoreboard-title { font-size: 16px; font-weight: 900; color: var(--gold); }
+  .btn-close-score {
+    background: none; border: none; color: rgba(255,255,255,0.5);
+    font-size: 20px; cursor: pointer; transition: color 0.2s;
+  }
+  .btn-close-score:hover { color: white; }
+  .score-item {
+    display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+    border-radius: 8px; margin-bottom: 8px; background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .score-item.current-item { background: rgba(204,0,0,0.15); border-color: rgba(204,0,0,0.3); }
+  .score-item.done-item { background: rgba(0,204,68,0.05); border-color: rgba(0,204,68,0.15); }
+  .score-icon { font-size: 22px; flex-shrink: 0; }
+  .score-info { flex: 1; min-width: 0; }
+  .score-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .score-topic { font-size: 11px; color: rgba(255,255,255,0.4); }
+  .score-status { flex-shrink: 0; font-size: 18px; }
+
+  /* ===== BUTTON TOGGLE SCOREBOARD ===== */
+  .btn-scoreboard {
+    position: fixed; bottom: 24px; right: 24px; z-index: 70;
+    width: 52px; height: 52px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2);
+    background: var(--dark-red); color: white; font-size: 22px; cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4); transition: all 0.3s;
+    display: none;
+  }
+  .btn-scoreboard:hover { transform: scale(1.1); background: var(--red); }
+
+  /* ===== DIFFICULTY BADGE ===== */
+  .diff-badge {
+    display: inline-block; padding: 2px 10px; border-radius: 20px;
+    font-size: 10px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700;
+    margin-left: 8px; vertical-align: middle;
+  }
+  .diff-easy { background: rgba(0,204,68,0.2); color: #00cc44; border: 1px solid rgba(0,204,68,0.3); }
+  .diff-medium { background: rgba(255,165,0,0.2); color: #ffa500; border: 1px solid rgba(255,165,0,0.3); }
+  .diff-hard { background: rgba(204,0,0,0.2); color: #ff6666; border: 1px solid rgba(204,0,0,0.3); }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .level-body { padding: 18px 16px; }
+    .level-header { padding: 16px 18px; }
+    .input-area { flex-direction: column; }
+    .btn-submit { padding: 14px; }
+    .header-right { gap: 8px; }
+    .stat-box { padding: 4px 10px; min-width: 55px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Confetti -->
+<div class="confetti-container" id="confetti"></div>
+
+<!-- ===== SPLASH SCREEN ===== -->
+<div id="splash">
+  <div class="stadium-lights"></div>
+  <div class="splash-logo">⚽</div>
+  <div class="splash-title">Ο ΔΡΟΜΟΣ ΠΡΟΣ ΤΟ ΕΥΡΩΠΑΪΚΟ</div>
+  <div class="splash-subtitle">
+    Βοήθησε τον Ολυμπιακό να κατακτήσει το τρόπαιο λύνοντας 8 μαθηματικούς γρίφους!<br>
+    <small style="color:rgba(255,255,255,0.5)">Μαθηματικά Α' Γυμνασίου</small>
+  </div>
+  <div class="splash-badge">🔴 OLYMPIACOS F.C. – MATH EDITION 🔴</div>
+
+  <div class="difficulty-section">
+    <h3>⚽ Επέλεξε Επίπεδο Δυσκολίας</h3>
+    <div class="difficulty-cards">
+      <div class="diff-card selected" data-diff="easy" onclick="selectDiff(this,'easy')">
+        <span class="diff-icon">🟢</span>
+        <div class="diff-name">Νέος Παίκτης</div>
+        <div class="diff-desc">Με βοήθεια &amp; απεριόριστες προσπάθειες</div>
+      </div>
+      <div class="diff-card" data-diff="medium" onclick="selectDiff(this,'medium')">
+        <span class="diff-icon">🟡</span>
+        <div class="diff-name">Επαγγελματίας</div>
+        <div class="diff-desc">3 προσπάθειες, 2 βοήθειες</div>
+      </div>
+      <div class="diff-card" data-diff="hard" onclick="selectDiff(this,'hard')">
+        <span class="diff-icon">🔴</span>
+        <div class="diff-name">Θρύλος</div>
+        <div class="diff-desc">2 προσπάθειες, 1 βοήθεια</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-start" onclick="startGame()">🏆 ΑΡΧΙΖΕΙ Ο ΑΓΩΝΑΣ!</button>
+</div>
+
+<!-- ===== GOAL OVERLAY ===== -->
+<div class="goal-overlay" id="goalOverlay">
+  <div class="goal-text" id="goalText">ΓΚΟΟΟΛ!</div>
+  <div class="goal-sub" id="goalSub">Εξαιρετικά! Προχωράς στον επόμενο σταθμό!</div>
+  <button class="goal-next-btn" onclick="nextLevel()">➡️ Επόμενος Σταθμός</button>
+</div>
+
+<!-- ===== YELLOW CARD MODAL ===== -->
+<div class="card-modal" id="cardModal">
+  <div class="yellow-card-inner">
+    <div class="yellow-card-icon">🟨</div>
+    <div class="yellow-card-title">ΚΙΤΡΙΝΗ ΚΑΡΤΑ!</div>
+    <div class="yellow-card-msg" id="cardMsg">Λάθος απάντηση! Ξαναπροσπάθησε!</div>
+    <button class="btn-try-again" onclick="closeCard()">🔄 Ξανά</button>
+  </div>
+</div>
+
+<!-- ===== GAME ===== -->
+<div id="game">
+  <!-- Header -->
+  <div class="game-header">
+    <div class="header-left">
+      <div class="header-logo">⚽</div>
+      <div>
+        <div class="header-title">Olympiacos Math Escape Room</div>
+        <div class="header-level" id="headerLevel">Σταθμός 1 / 8</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="stat-box">
+        <div class="stat-label">⏱ Χρόνος</div>
+        <div class="stat-value" id="timerDisplay">00:00</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">🎯 Σκορ</div>
+        <div class="stat-value" id="scoreDisplay">0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress / Field -->
+  <div class="progress-section">
+    <div class="progress-label">
+      <span>🏟️ Ξεκίνημα</span>
+      <span id="progressLabel">0 / 8 σταθμοί ολοκληρώθηκαν</span>
+      <span>🏆 Τρόπαιο</span>
+    </div>
+    <div class="field-track">
+      <div class="field-line"></div>
+      <div class="field-progress" id="fieldProgress" style="left:4%;width:0%"></div>
+      <span class="goal-left">🥅</span>
+      <span class="goal-right">🥅</span>
+      <div class="station-dots" id="stationDots"></div>
+      <div class="ball-marker" id="ballMarker" style="left:4%">⚽</div>
+    </div>
+  </div>
+
+  <!-- Main game content -->
+  <div class="game-content">
+    <div class="level-card" id="levelCard">
+      <!-- dynamically rendered -->
+    </div>
+    <div class="concept-box" id="conceptBox">
+      <!-- dynamically rendered -->
+    </div>
+  </div>
+</div>
+
+<!-- ===== FINAL SCREEN ===== -->
+<div id="final-screen">
+  <div class="confetti-container" id="finalConfetti" style="display:block;position:fixed;"></div>
+  <div class="trophy-anim">🏆</div>
+  <div class="final-title">ΣΥΓΧΑΡΗΤΗΡΙΑ, ΠΡΩΤΑΘΛΗΤΗ!</div>
+  <div class="final-subtitle" id="finalMsg">Νίκησες σε όλους τους σταθμούς και κατέκτησες το ευρωπαϊκό τρόπαιο!</div>
+  <div class="final-stats">
+    <div class="final-stat">
+      <div class="final-stat-val" id="finalScore">0</div>
+      <div class="final-stat-lbl">Συνολικό Σκορ</div>
+    </div>
+    <div class="final-stat">
+      <div class="final-stat-val" id="finalTime">00:00</div>
+      <div class="final-stat-lbl">Συνολικός Χρόνος</div>
+    </div>
+    <div class="final-stat">
+      <div class="final-stat-val" id="finalHints">0</div>
+      <div class="final-stat-lbl">Βοήθειες που χρησιμοποιήθηκαν</div>
+    </div>
+  </div>
+  <div class="final-grade" id="finalGrade">⭐ Άριστα ⭐</div>
+  <button class="btn-replay" onclick="location.reload()">🔄 Νέος Αγώνας</button>
+</div>
+
+<!-- ===== SCOREBOARD TOGGLE ===== -->
+<button class="btn-scoreboard" id="btnScoreboard" onclick="toggleScoreboard()" title="Χάρτης Αγώνα">📋</button>
+<div class="scoreboard" id="scoreboard">
+  <div class="scoreboard-header">
+    <div class="scoreboard-title">📋 Χάρτης Αγώνα</div>
+    <button class="btn-close-score" onclick="toggleScoreboard()">✕</button>
+  </div>
+  <div id="scoreboardList"></div>
+</div>
+
+<script>
+// =============================================
+//  GAME DATA
+// =============================================
+const LEVELS = [
+  {
+    id: 1,
+    icon: "🎟️",
+    station: "Τα Εκδοτήρια",
+    title: "Μαγικό Εισιτήριο",
+    topic: "Φυσικοί Αριθμοί & Προτεραιότητα Πράξεων",
+    concept: "Προτεραιότητα πράξεων: Πρώτα οι παρενθέσεις, μετά οι δυνάμεις, μετά × ÷, τέλος + −",
+    conceptIcon: "📐",
+    diff: { easy: "🟢 Εύκολο", medium: "🟡 Μέτριο", hard: "🔴 Δύσκολο" },
+    story: "Φτάνεις στα εκδοτήρια του <strong>Γεώργιος Καραϊσκάκης</strong>. Ο ελεγκτής σου λέει: «Για να μπεις, πρέπει να βρεις τον κωδικό του εισιτηρίου!»",
+    puzzle: `Υπολόγισε την παράσταση για να εκδοθεί το μαγικό εισιτήριο:<br><br>
+      <span class="math-expr">2 · (15 + 5) + 3 · (10² − 80) + 1200</span>`,
+    answer: "1300",
+    hints: [
+      "💡 Ξεκίνα από τις παρενθέσεις: (15+5)=20 και (10²−80)=?",
+      "💡 10²=100, άρα (100−80)=20. Τώρα: 2·20 + 3·20 + 1200 = ?",
+      "💡 40 + 60 + 1200 = 1300"
+    ]
+  },
+  {
+    id: 2,
+    icon: "⚽",
+    station: "Το Τερέν",
+    title: "Η Προθέρμανση",
+    topic: "Δεκαδικοί Αριθμοί – Σύγκριση & Πρόσθεση",
+    concept: "Για να προσθέσουμε δεκαδικούς, στηλώνουμε τα ψηφία κατά δεκαδική μονάδα (μηδενίζουμε αν χρειάζεται).",
+    conceptIcon: "🔢",
+    story: "Η ομάδα ετοιμάζεται στο <strong>πράσινο χλοοτάπητα</strong>. Ο μαθηματικός ανάλυσης μετρά το ύψος του γρασιδιού για ιδανικές συνθήκες.",
+    puzzle: `Το ύψος του γρασιδιού σε τρία σημεία είναι <span class="math-expr">2,45 cm</span>, <span class="math-expr">2,7 cm</span> και <span class="math-expr">2,105 cm</span>.<br><br>
+      Πρόσθεσε τα <strong>δύο μικρότερα</strong> ύψη για να βρεις το βάθος των θεμελίων των εστιών.`,
+    answer: "4.555",
+    altAnswers: ["4,555"],
+    hints: [
+      "💡 Πρώτα διάταξε τους αριθμούς από τον μικρότερο στον μεγαλύτερο.",
+      "💡 2,105 < 2,45 < 2,7. Άρα τα δύο μικρότερα είναι 2,105 και 2,45.",
+      "💡 2,105 + 2,450 = 4,555"
+    ]
+  },
+  {
+    id: 3,
+    icon: "👕",
+    station: "Τα Αποδυτήρια",
+    title: "Κλειδί Αρχηγού",
+    topic: "Κλάσματα – Πρόσθεση Ετερώνυμων",
+    concept: "Για να προσθέσουμε ετερώνυμα κλάσματα: βρίσκουμε ΕΚΠ ονομαστών, κάνουμε ομώνυμα, προσθέτουμε αριθμητές.",
+    conceptIcon: "➗",
+    story: "Μπαίνεις στα <strong>αποδυτήρια</strong>. Το κλειδί του αρχηγού κρύβεται στο ντουλάπι με αριθμό ίσο με το παρακάτω άθροισμα.",
+    puzzle: `Βρες το άθροισμα:<br><br>
+      <span class="math-expr">1/2 + 1/3 + 1/6</span><br><br>
+      Το αποτέλεσμα είναι ο αριθμός του ντουλαπιού (δώσε ακέραιο).`,
+    answer: "1",
+    hints: [
+      "💡 Ο ΕΚΠ των 2, 3, 6 είναι 6.",
+      "💡 1/2 = 3/6, 1/3 = 2/6, 1/6 = 1/6",
+      "💡 3/6 + 2/6 + 1/6 = 6/6 = 1"
+    ]
+  },
+  {
+    id: 4,
+    icon: "📊",
+    station: "Γραφείο Αναλυτών",
+    title: "Στατιστική Επίδοσης",
+    topic: "Μέση Τιμή (Μέσος Όρος)",
+    concept: "Μέση τιμή = Άθροισμα τιμών ÷ Πλήθος τιμών. Χρησιμοποιείται πολύ στα αθλητικά στατιστικά!",
+    conceptIcon: "📈",
+    story: "Ο <strong>scout του Ολυμπιακού</strong> παρακολουθεί τις επιδόσεις ενός νέου παίκτη. Πρέπει να υπολογίσεις τον μέσο όρο γκολ για να αποφασιστεί η μεταγραφή.",
+    puzzle: `Ένας παίκτης σκόραρε στους τελευταίους <strong>5 αγώνες</strong>:<br><br>
+      <span class="math-expr">2, 1, 3, 0, 4</span> γκολ<br><br>
+      Ποιος είναι ο <strong>Μέσος Όρος</strong> γκολ ανά αγώνα;`,
+    answer: "2",
+    hints: [
+      "💡 Πρόσθεσε όλα τα γκολ: 2+1+3+0+4 = ?",
+      "💡 Το άθροισμα είναι 10. Διαίρεσε με τον αριθμό των αγώνων.",
+      "💡 10 ÷ 5 = 2"
+    ]
+  },
+  {
+    id: 5,
+    icon: "📋",
+    station: "Πίνακας Τακτικής",
+    title: "Εξισώσεις & Ποσοστά",
+    topic: "Λύση Εξίσωσης 1ου Βαθμού & Ποσοστά",
+    concept: "Σε εξίσωση 1ου βαθμού: μεταφέρουμε γνωστά-άγνωστα σε αντίθετες πλευρές. Ποσοστό: (% ÷ 100) × σύνολο",
+    conceptIcon: "⚙️",
+    story: "Ο <strong>προπονητής Μεντιλίμπαρ</strong> χρειάζεται να γνωρίζει τους βαθμούς της ομάδας και τις επιτυχημένες πάσες πριν από το μεγάλο ματς.",
+    multiPart: true,
+    subQuestions: [
+      {
+        label: "Ερώτηση Α – Εξίσωση",
+        text: "Αν οι βαθμοί του Ολυμπιακού x ικανοποιούν την εξίσωση 2x − 10 = 130, πόσους βαθμούς έχει;",
+        answer: "70",
+        hints: ["2x = 130 + 10 = 140", "x = 140 ÷ 2 = 70"]
+      },
+      {
+        label: "Ερώτηση Β – Ποσοστά",
+        text: "Αν το 80% των 500 πασών ήταν εύστοχες, πόσες πάσες βρήκαν στόχο;",
+        answer: "400",
+        hints: ["80% = 80/100 = 0,8", "500 × 0,8 = 400"]
+      }
+    ],
+    hints: [
+      "💡 Για την Α: μεταφέρεις το −10 στο δεξί μέλος ως +10",
+      "💡 Για την Β: 80% από 500 = (80÷100)×500",
+      "💡 Α: x=70, Β: 400"
+    ]
+  },
+  {
+    id: 6,
+    icon: "🛍️",
+    station: "Red Store Boutique",
+    title: "Εμβαδόν Ορθογωνίου",
+    topic: "Γεωμετρία – Εμβαδόν & Πολλαπλασιασμός Κλασμάτων",
+    concept: "Εμβαδόν ορθογωνίου = βάση × ύψος. Το 3/5 της βάσης = (3/5) × βάση.",
+    conceptIcon: "📏",
+    story: "Στο <strong>Red Store</strong> του γηπέδου πωλείται ένα εντυπωσιακό χαλί με τα χρώματα του Ολυμπιακού. Χρειάζεσαι το εμβαδόν για να παραγγείλεις τη σωστή ποσότητα υλικού.",
+    puzzle: `Ένα ορθογώνιο χαλί έχει βάση <span class="math-expr">5 m</span> και ύψος τα <span class="math-expr">3/5</span> της βάσης.<br><br>
+      Ποιο είναι το <strong>εμβαδόν</strong> (σε m²);`,
+    answer: "15",
+    hints: [
+      "💡 Πρώτα βρες το ύψος: (3/5) × 5 = ?",
+      "💡 Ύψος = 3 m. Τώρα: Ε = βάση × ύψος = 5 × 3",
+      "💡 Ε = 5 × 3 = 15 m²"
+    ]
+  },
+  {
+    id: 7,
+    icon: "⭕",
+    station: "Κεντρικός Κύκλος",
+    title: "Παραπληρωματικές Γωνίες",
+    topic: "Γεωμετρία – Γωνίες (Παραπληρωματικές)",
+    concept: "Παραπληρωματικές γωνίες: αθροίζουν 180°. Συμπληρωματικές γωνίες: αθροίζουν 90°.",
+    conceptIcon: "📐",
+    story: "Στον <strong>κεντρικό κύκλο</strong> του γηπέδου ο μεσοεπιθετικός πρέπει να υπολογίσει τη σωστή γωνία πάσας για να ξεγελάσει την άμυνα.",
+    puzzle: `Η γωνία μιας πάσας είναι <strong>παραπληρωματική</strong> της γωνίας <span class="math-expr">120°</span>.<br><br>
+      Πόσες μοίρες είναι η γωνία της πάσας;`,
+    answer: "60",
+    hints: [
+      "💡 Παραπληρωματικές γωνίες αθροίζουν 180°.",
+      "💡 Αν η μία γωνία είναι 120°, η παραπληρωματική είναι 180° − 120°",
+      "💡 180 − 120 = 60°"
+    ]
+  },
+  {
+    id: 8,
+    icon: "🔢",
+    station: "Matrix Γηπέδου",
+    title: "Αριθμητικά Μοτίβα",
+    topic: "Αριθμητική Ακολουθία – Μοτίβα",
+    concept: "Αριθμητική ακολουθία: κάθε όρος προκύπτει από τον προηγούμενο με σταθερό βήμα (κοινή διαφορά d).",
+    conceptIcon: "🔮",
+    story: "Τελευταίος σταθμός! Ο <strong>τεχνικός διευθυντής</strong> κρύβει τον κωδικό για το τρόπαιο σε μια σειρά αριθμών φανελών. Βρες τον επόμενο!",
+    puzzle: `Βρες τον <strong>επόμενο αριθμό</strong> στη σειρά φανελών:<br><br>
+      <span class="math-expr">4 &nbsp;→&nbsp; 11 &nbsp;→&nbsp; 18 &nbsp;→&nbsp; 25 &nbsp;→&nbsp; ?</span>`,
+    answer: "32",
+    hints: [
+      "💡 Υπολόγισε τη διαφορά ανάμεσα σε διαδοχικούς όρους: 11−4=?",
+      "💡 Η κοινή διαφορά είναι 7. Άρα κάθε φορά προσθέτουμε 7.",
+      "💡 25 + 7 = 32"
+    ]
+  }
+];
+
+// =============================================
+//  GAME STATE
+// =============================================
+let difficulty = 'easy';
+let currentLevel = 0;
+let score = 0;
+let hintsUsed = 0;
+let startTime = null;
+let timerInterval = null;
+let triesLeft = Infinity;
+let hintsLeft = Infinity;
+let totalTriesWrong = 0;
+let hintShown = false;
+let cardCount = 0; // yellow cards
+
+const DIFF_CONFIG = {
+  easy:   { tries: Infinity, hints: Infinity, label: "Νέος Παίκτης", scoreMultiplier: 1 },
+  medium: { tries: 3,        hints: 2,        label: "Επαγγελματίας", scoreMultiplier: 1.5 },
+  hard:   { tries: 2,        hints: 1,        label: "Θρύλος", scoreMultiplier: 2 }
+};
+
+// =============================================
+//  AUDIO (Web Audio API)
+// =============================================
+let audioCtx = null;
+function getAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+function playGoal() {
+  try {
+    const ctx = getAudio();
+    const notes = [523, 659, 784, 1047];
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.frequency.value = freq;
+      osc.type = 'sine';
+      gain.gain.setValueAtTime(0.3, ctx.currentTime + i * 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.12 + 0.3);
+      osc.start(ctx.currentTime + i * 0.12);
+      osc.stop(ctx.currentTime + i * 0.12 + 0.3);
+    });
+  } catch(e) {}
+}
+function playWhistle() {
+  try {
+    const ctx = getAudio();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    osc.frequency.setValueAtTime(1100, ctx.currentTime + 0.08);
+    osc.frequency.setValueAtTime(880, ctx.currentTime + 0.16);
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + 0.4);
+  } catch(e) {}
+}
+function playTrophy() {
+  try {
+    const ctx = getAudio();
+    const melody = [523,659,784,1047,1047,784,1047];
+    melody.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.frequency.value = freq;
+      osc.type = 'sine';
+      gain.gain.setValueAtTime(0.25, ctx.currentTime + i * 0.18);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.18 + 0.35);
+      osc.start(ctx.currentTime + i * 0.18);
+      osc.stop(ctx.currentTime + i * 0.18 + 0.35);
+    });
+  } catch(e) {}
+}
+
+// =============================================
+//  DIFFICULTY SELECT
+// =============================================
+function selectDiff(el, diff) {
+  document.querySelectorAll('.diff-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  difficulty = diff;
+}
+
+// =============================================
+//  START GAME
+// =============================================
+function startGame() {
+  const cfg = DIFF_CONFIG[difficulty];
+  triesLeft = cfg.tries;
+  hintsLeft = cfg.hints;
+
+  document.getElementById('splash').style.display = 'none';
+  document.getElementById('game').style.display = 'block';
+  document.getElementById('btnScoreboard').style.display = 'block';
+
+  buildStationDots();
+  renderScoreboard();
+  renderLevel();
+
+  startTime = Date.now();
+  timerInterval = setInterval(updateTimer, 1000);
+}
+
+// =============================================
+//  TIMER
+// =============================================
+function updateTimer() {
+  const elapsed = Math.floor((Date.now() - startTime) / 1000);
+  const mm = String(Math.floor(elapsed / 60)).padStart(2,'0');
+  const ss = String(elapsed % 60).padStart(2,'0');
+  document.getElementById('timerDisplay').textContent = `${mm}:${ss}`;
+}
+function getElapsedTime() {
+  const elapsed = Math.floor((Date.now() - startTime) / 1000);
+  const mm = String(Math.floor(elapsed / 60)).padStart(2,'0');
+  const ss = String(elapsed % 60).padStart(2,'0');
+  return `${mm}:${ss}`;
+}
+
+// =============================================
+//  STATION DOTS
+// =============================================
+function buildStationDots() {
+  const container = document.getElementById('stationDots');
+  container.innerHTML = '';
+  LEVELS.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'station-dot' + (i === 0 ? ' current' : '');
+    dot.id = `dot_${i}`;
+    container.appendChild(dot);
+  });
+}
+function updateProgress() {
+  const pct = currentLevel / LEVELS.length;
+  const fieldPct = 4 + pct * 92;
+  document.getElementById('ballMarker').style.left = fieldPct + '%';
+  document.getElementById('fieldProgress').style.left = '4%';
+  document.getElementById('fieldProgress').style.width = (pct * 92) + '%';
+  document.getElementById('progressLabel').textContent =
+    `${currentLevel} / ${LEVELS.length} σταθμοί ολοκληρώθηκαν`;
+  document.getElementById('headerLevel').textContent =
+    currentLevel < LEVELS.length
+      ? `Σταθμός ${currentLevel + 1} / ${LEVELS.length}`
+      : 'Ολοκληρώθηκε!';
+
+  LEVELS.forEach((_, i) => {
+    const dot = document.getElementById(`dot_${i}`);
+    if (!dot) return;
+    dot.className = 'station-dot' + (i < currentLevel ? ' done' : i === currentLevel ? ' current' : '');
+  });
+}
+
+// =============================================
+//  RENDER LEVEL
+// =============================================
+function renderLevel() {
+  const cfg = DIFF_CONFIG[difficulty];
+  triesLeft = cfg.tries;
+  hintsLeft = cfg.hints;
+  hintShown = false;
+
+  updateProgress();
+  renderScoreboard();
+
+  const lv = LEVELS[currentLevel];
+  const card = document.getElementById('levelCard');
+
+  // Build tries dots
+  let triesDots = '';
+  if (cfg.tries !== Infinity) {
+    for (let t = 0; t < cfg.tries; t++) {
+      triesDots += `<div class="try-dot" id="try_${t}"></div>`;
+    }
+    triesDots = `<div class="tries-row">${triesDots}<span class="tries-label">Προσπάθειες</span></div>`;
+  }
+
+  // Diff badge
+  const diffClass = { easy: 'diff-easy', medium: 'diff-medium', hard: 'diff-hard' }[difficulty];
+  const diffLabel = { easy: '🟢 Εύκολο', medium: '🟡 Μέτριο', hard: '🔴 Δύσκολο' }[difficulty];
+
+  // Multi-part vs single
+  let puzzleHTML = '';
+  if (lv.multiPart) {
+    puzzleHTML = `
+      <div class="puzzle-label">🧩 Λύσε και τα δύο μέρη</div>
+      <div class="sub-questions" id="subQuestions">
+        ${lv.subQuestions.map((sq, qi) => `
+          <div class="sub-q">
+            <div class="sub-q-label">${sq.label}</div>
+            <div class="sub-q-text">${sq.text}</div>
+            <input type="number" id="subInput_${qi}" placeholder="Απάντηση..."
+              onkeydown="if(event.key==='Enter')submitAnswer()" />
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } else {
+    puzzleHTML = `
+      <div class="puzzle-label">🧩 Ερώτηση</div>
+      <div class="puzzle-text">${lv.puzzle}</div>
+    `;
+  }
+
+  const hintsLeftDisplay = cfg.hints === Infinity ? '∞' : hintsLeft;
+
+  card.innerHTML = `
+    <div class="level-header">
+      <div class="level-icon">${lv.icon}</div>
+      <div class="level-info">
+        <div class="level-badge">Σταθμός ${lv.id} – ${lv.station}</div>
+        <div class="level-title">${lv.title} <span class="diff-badge ${diffClass}">${diffLabel}</span></div>
+        <div class="level-topic">📚 ${lv.topic}</div>
+      </div>
+      <div class="level-number">${String(lv.id).padStart(2,'0')}</div>
+    </div>
+    <div class="level-story">${lv.story}</div>
+    <div class="level-body">
+      ${puzzleHTML}
+      ${lv.multiPart ? '' : `
+        <div class="input-area">
+          <input type="number" class="answer-input" id="mainAnswer"
+            placeholder="Η απάντησή σου..."
+            onkeydown="if(event.key==='Enter')submitAnswer()" />
+          <button class="btn-submit" onclick="submitAnswer()">⚽ Σουτ!</button>
+        </div>
+      `}
+      ${lv.multiPart ? `
+        <div class="input-area" style="margin-top:16px">
+          <button class="btn-submit" style="flex:1" onclick="submitAnswer()">⚽ Σουτ!</button>
+        </div>
+      ` : ''}
+      ${triesDots}
+      <div class="level-tools">
+        <button class="btn-hint" id="hintBtn" onclick="showHint(0)">💡 Βοήθεια (${hintsLeftDisplay} απομένουν)</button>
+        ${currentLevel > 0 || difficulty === 'easy' ? `<button class="btn-skip" onclick="skipLevel()">⏩ Παράλειψη</button>` : ''}
+        <span class="hints-left" id="hintCounter"></span>
+      </div>
+      <div class="hint-box" id="hintBox"></div>
+      <div class="feedback-msg" id="feedbackMsg"></div>
+    </div>
+  `;
+
+  document.getElementById('conceptBox').innerHTML = `
+    <div class="concept-icon">${lv.conceptIcon}</div>
+    <div class="concept-text"><strong>Μαθηματικό Εργαλείο:</strong> ${lv.concept}</div>
+  `;
+
+  // Focus input
+  setTimeout(() => {
+    const inp = document.getElementById('mainAnswer') || document.getElementById('subInput_0');
+    if (inp) inp.focus();
+  }, 100);
+}
+
+// =============================================
+//  HINT SYSTEM
+// =============================================
+let hintIndex = 0;
+function showHint(idx) {
+  const cfg = DIFF_CONFIG[difficulty];
+  if (cfg.hints !== Infinity && hintsLeft <= 0) {
+    showToast("❌ Δεν έχεις άλλες βοήθειες!", 'error');
+    return;
+  }
+  const lv = LEVELS[currentLevel];
+  const hintBox = document.getElementById('hintBox');
+  const btn = document.getElementById('hintBtn');
+
+  const nextIdx = hintShown ? Math.min(hintIndex + 1, lv.hints.length - 1) : 0;
+  hintIndex = nextIdx;
+
+  if (!hintShown) {
+    hintsUsed++;
+    if (cfg.hints !== Infinity) {
+      hintsLeft--;
+      const rem = cfg.hints === Infinity ? '∞' : hintsLeft;
+      btn.textContent = `💡 Επόμενη Βοήθεια (${rem} απομένουν)`;
+      if (hintsLeft === 0) btn.disabled = true;
+    }
+  }
+  hintShown = true;
+  hintBox.innerHTML = `<strong>Βοήθεια ${nextIdx + 1}/${lv.hints.length}:</strong> ${lv.hints[nextIdx]}`;
+  hintBox.classList.add('show');
+  document.getElementById('hintCounter').textContent = `Βοήθεια ${nextIdx + 1} από ${lv.hints.length}`;
+}
+
+// =============================================
+//  SUBMIT ANSWER
+// =============================================
+function submitAnswer() {
+  const lv = LEVELS[currentLevel];
+
+  if (lv.multiPart) {
+    // Check both sub-questions
+    let allCorrect = true;
+    lv.subQuestions.forEach((sq, qi) => {
+      const inp = document.getElementById(`subInput_${qi}`);
+      const val = inp ? inp.value.trim().replace(',', '.') : '';
+      if (val !== sq.answer) allCorrect = false;
+    });
+    if (allCorrect) {
+      handleCorrect();
+    } else {
+      handleWrong("Κάποια από τις απαντήσεις δεν είναι σωστή!");
+    }
+    return;
+  }
+
+  const inp = document.getElementById('mainAnswer');
+  if (!inp) return;
+  const raw = inp.value.trim().replace(',', '.');
+  const correct = checkAnswer(raw, lv);
+
+  if (correct) {
+    handleCorrect(inp);
+  } else {
+    handleWrong("Λάθος απάντηση! Ξαναπροσπάθησε.", inp);
+  }
+}
+
+function checkAnswer(raw, lv) {
+  if (raw === lv.answer) return true;
+  if (lv.altAnswers && lv.altAnswers.includes(raw)) return true;
+  // Numeric tolerance for decimals
+  const num = parseFloat(raw);
+  const correct = parseFloat(lv.answer.replace(',', '.'));
+  if (!isNaN(num) && !isNaN(correct) && Math.abs(num - correct) < 0.001) return true;
+  return false;
+}
+
+function handleCorrect(inp) {
+  const cfg = DIFF_CONFIG[difficulty];
+  const baseScore = 100 * (currentLevel + 1);
+  const bonus = hintShown ? 0 : 50;
+  const earned = Math.round((baseScore + bonus) * cfg.scoreMultiplier);
+  score += earned;
+  document.getElementById('scoreDisplay').textContent = score;
+
+  if (inp) {
+    inp.classList.remove('wrong');
+    inp.classList.add('correct');
+  }
+
+  playGoal();
+  launchConfetti();
+  showGoalOverlay();
+}
+
+function handleWrong(msg, inp) {
+  totalTriesWrong++;
+  playWhistle();
+
+  if (inp) {
+    inp.classList.remove('correct');
+    inp.classList.add('wrong');
+    setTimeout(() => inp.classList.remove('wrong'), 600);
+  }
+
+  const cfg = DIFF_CONFIG[difficulty];
+  if (cfg.tries !== Infinity) {
+    triesLeft--;
+    const dotEl = document.getElementById(`try_${cfg.tries - triesLeft - 1}`);
+    if (dotEl) dotEl.classList.add('used');
+
+    if (triesLeft <= 0) {
+      showYellowCard("Εξαντλήθηκαν οι προσπάθειές σου! Θα σε βοηθήσω με μια ενδεικτική λύση.", true);
+      showHint(0); showHint(1);
+      // Reset tries
+      triesLeft = cfg.tries;
+      LEVELS[0]; // reset dot colors
+      for (let t = 0; t < cfg.tries; t++) {
+        const d = document.getElementById(`try_${t}`);
+        if (d) d.classList.remove('used');
+      }
+      return;
+    }
+    showYellowCard(`${msg} Απομένουν ${triesLeft} προσπάθειες.`);
+  } else {
+    showYellowCard(msg);
+  }
+}
+
+// =============================================
+//  GOAL OVERLAY
+// =============================================
+const goalMessages = [
+  "ΓΚΟΟΟΛ! Εκπληκτικό!", "ΓΚΟΛ! Τι υπέροχη απάντηση!",
+  "ΓΚΟΛ! Ο Ολυμπιακός προελαύνει!", "ΓΚΟΛ! Είσαι αστέρι!",
+  "ΓΚΟΛ! Ωραία δουλειά, πρωταθλητή!", "ΓΚΟΛ! Άριστα!",
+  "ΓΚΟΛ! Καταπληκτικός!", "ΓΚΟΛ! Το τρόπαιο πλησιάζει!"
+];
+
+function showGoalOverlay() {
+  const overlay = document.getElementById('goalOverlay');
+  document.getElementById('goalText').textContent = goalMessages[currentLevel] || "ΓΚΟΟΟΛ!";
+  const nextLevel = currentLevel + 1;
+  document.getElementById('goalSub').textContent =
+    nextLevel < LEVELS.length
+      ? `Σταθμός ${currentLevel + 1} ολοκληρώθηκε! Πας στον ${LEVELS[nextLevel].station}!`
+      : "Τελευταίος σταθμός ολοκληρώθηκε! Προς την απονομή!";
+
+  // Replace next button label for last level
+  const btn = overlay.querySelector('.goal-next-btn');
+  btn.textContent = nextLevel < LEVELS.length ? `➡️ Επόμενος Σταθμός` : `🏆 Παραλαβή Τροπαίου!`;
+
+  overlay.classList.add('show');
+}
+
+function nextLevel() {
+  document.getElementById('goalOverlay').classList.remove('show');
+  currentLevel++;
+  if (currentLevel >= LEVELS.length) {
+    showFinalScreen();
+  } else {
+    renderLevel();
+  }
+}
+
+// =============================================
+//  YELLOW CARD
+// =============================================
+function showYellowCard(msg, forceSkip) {
+  document.getElementById('cardMsg').textContent = msg;
+  const btn = document.querySelector('.btn-try-again');
+  if (forceSkip) {
+    btn.textContent = '💡 Δες Βοήθεια';
+  } else {
+    btn.textContent = '🔄 Ξανά';
+  }
+  document.getElementById('cardModal').classList.add('show');
+}
+function closeCard() { document.getElementById('cardModal').classList.remove('show'); }
+
+// =============================================
+//  SKIP
+// =============================================
+function skipLevel() {
+  if (confirm(`Θέλεις να παραλείψεις τον σταθμό "${LEVELS[currentLevel].title}"; (Δεν θα κερδίσεις πόντους)`)) {
+    currentLevel++;
+    if (currentLevel >= LEVELS.length) showFinalScreen();
+    else renderLevel();
+  }
+}
+
+// =============================================
+//  SCOREBOARD
+// =============================================
+function renderScoreboard() {
+  const list = document.getElementById('scoreboardList');
+  list.innerHTML = LEVELS.map((lv, i) => {
+    const isDone = i < currentLevel;
+    const isCurrent = i === currentLevel;
+    return `
+      <div class="score-item ${isDone ? 'done-item' : isCurrent ? 'current-item' : ''}">
+        <div class="score-icon">${lv.icon}</div>
+        <div class="score-info">
+          <div class="score-name">${lv.title}</div>
+          <div class="score-topic">${lv.station}</div>
+        </div>
+        <div class="score-status">${isDone ? '✅' : isCurrent ? '▶️' : '🔒'}</div>
+      </div>
+    `;
+  }).join('');
+}
+function toggleScoreboard() {
+  document.getElementById('scoreboard').classList.toggle('open');
+}
+
+// =============================================
+//  CONFETTI
+// =============================================
+function launchConfetti() {
+  const container = document.getElementById('confetti');
+  container.style.display = 'block';
+  container.innerHTML = '';
+  const colors = ['#CC0000','#FFFFFF','#FFD700','#FF6600','#FF0000'];
+  for (let i = 0; i < 60; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.cssText = `
+      left: ${Math.random() * 100}%;
+      background: ${colors[Math.floor(Math.random() * colors.length)]};
+      width: ${6 + Math.random() * 8}px;
+      height: ${6 + Math.random() * 8}px;
+      border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+      animation-duration: ${1.5 + Math.random() * 2}s;
+      animation-delay: ${Math.random() * 0.5}s;
+    `;
+    container.appendChild(piece);
+  }
+  setTimeout(() => { container.style.display = 'none'; container.innerHTML = ''; }, 3500);
+}
+
+function launchFinalConfetti() {
+  const container = document.getElementById('finalConfetti');
+  container.innerHTML = '';
+  const colors = ['#CC0000','#FFFFFF','#FFD700','#FF6600','#ff3333','#ffffff','#cc9900'];
+  for (let i = 0; i < 120; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.cssText = `
+      left: ${Math.random() * 100}%;
+      background: ${colors[Math.floor(Math.random() * colors.length)]};
+      width: ${8 + Math.random() * 10}px;
+      height: ${8 + Math.random() * 10}px;
+      border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+      animation-duration: ${2 + Math.random() * 3}s;
+      animation-delay: ${Math.random() * 1}s;
+    `;
+    container.appendChild(piece);
+  }
+}
+
+// =============================================
+//  TOAST
+// =============================================
+function showToast(msg, type) {
+  const toast = document.getElementById('toast') || createToast();
+  toast.textContent = msg;
+  toast.className = `toast ${type} show`;
+  clearTimeout(toast._timeout);
+  toast._timeout = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+function createToast() {
+  const t = document.createElement('div');
+  t.id = 'toast'; t.className = 'toast';
+  document.body.appendChild(t);
+  return t;
+}
+
+// =============================================
+//  FINAL SCREEN
+// =============================================
+function showFinalScreen() {
+  clearInterval(timerInterval);
+  playTrophy();
+  launchFinalConfetti();
+
+  document.getElementById('game').style.display = 'none';
+  document.getElementById('btnScoreboard').style.display = 'none';
+  const finalScreen = document.getElementById('final-screen');
+  finalScreen.classList.add('show');
+
+  document.getElementById('finalScore').textContent = score;
+  document.getElementById('finalTime').textContent = getElapsedTime();
+  document.getElementById('finalHints').textContent = hintsUsed;
+
+  // Grade
+  const cfg = DIFF_CONFIG[difficulty];
+  const maxScore = LEVELS.reduce((s, lv, i) => s + Math.round((100*(i+1)+50)*cfg.scoreMultiplier), 0);
+  const pct = score / maxScore;
+
+  let grade, gradeStyle;
+  if (pct >= 0.85) { grade = "⭐ ΑΡΙΣΤΑ – Θρύλος του Ολυμπιακού!"; gradeStyle = "color:#FFD700;border-color:#FFD700;background:rgba(255,215,0,0.1)"; }
+  else if (pct >= 0.70) { grade = "✅ ΛΙΑΝ ΚΑΛΩΣ – Πολύτιμος Παίκτης!"; gradeStyle = "color:#00cc44;border-color:#00cc44;background:rgba(0,204,68,0.1)"; }
+  else if (pct >= 0.50) { grade = "📘 ΚΑΛΩΣ – Καλή Προσπάθεια!"; gradeStyle = "color:#4da6ff;border-color:#4da6ff;background:rgba(77,166,255,0.1)"; }
+  else { grade = "🔄 ΔΟΚΙΜΕ ΞΑΝΑ – Ο Ολυμπιακός σε χρειάζεται!"; gradeStyle = "color:#ff6666;border-color:#ff6666;background:rgba(255,102,102,0.1)"; }
+
+  const gradeEl = document.getElementById('finalGrade');
+  gradeEl.textContent = grade;
+  gradeEl.style.cssText = gradeStyle;
+
+  // Message
+  const diff = DIFF_CONFIG[difficulty].label;
+  document.getElementById('finalMsg').textContent =
+    `Τελείωσες σε ${getElapsedTime()} στο επίπεδο "${diff}" με σκορ ${score} πόντους. ` +
+    (hintsUsed === 0 ? "Μηδέν βοήθειες — απόλυτος πρωταθλητής!" : `Χρησιμοποίησες ${hintsUsed} βοήθεια/-ες.`);
+
+  // Animate stats
+  setTimeout(() => launchFinalConfetti(), 500);
+  setTimeout(() => launchFinalConfetti(), 1500);
+}
+
+// =============================================
+//  KEYBOARD SHORTCUT: Enter
+// =============================================
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.getElementById('cardModal').classList.remove('show');
+    document.getElementById('scoreboard').classList.remove('open');
+    document.getElementById('goalOverlay').classList.remove('show');
+  }
+});
+
+// ===== INIT TOAST =====
+createToast();
+</script>
+</body>
+</html>
